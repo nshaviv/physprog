@@ -1,6 +1,6 @@
 # Week 7 — Piping, linear equations, and least-squares fitting.
 # Run sections in the Julia REPL, or from the repository root:
-#   julia --project=course_material course_material/examples/week07-examples.jl
+#   julia --project=. examples/week07-examples.jl
 # This file is independent of Week 8 and needs no CSV or DataFrames packages.
 # LinearAlgebra provides rank and matrix methods; Statistics provides mean.
 # Both come with Julia. Plots is already in the course environment.

@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>الأسبوع 8 — التصغير والملاءمة غير الخطية</title>
+<link href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" rel="stylesheet"/>
+<style>
+    :root {
+      --paper:#fbfcff; --ink:#172840; --muted:#455970; --blue:#235c9c;
+      --orange:#aa4b16; --green:#216c51; --violet:#5c3e91; --border:#d2dce7;
+      --code:#f1f6fc; --output:#edf8ef; --sand:#fff4e9;
+    }
+    body { margin:0; background:var(--paper); }
+    .reveal { font:26px/1.32 Inter,Avenir,"Helvetica Neue",Arial,sans-serif; color:var(--ink); }
+    .reveal .slides { text-align:left; }
+    .reveal .slides section > .slide { box-sizing:border-box; padding:34px 56px 46px; }
+    .reveal .slides section > .slide.tight { padding-bottom:24px; }
+    .reveal h1,.reveal h2,.reveal h3 { margin:0; font-weight:750; line-height:1.1; color:inherit; }
+    .reveal h1 { font-size:64px; letter-spacing:-.045em; }
+    .reveal h2 { font-size:43px; letter-spacing:-.035em; margin-bottom:18px; }
+    .reveal h3 { font-size:27px; margin-bottom:8px; }
+    .reveal p { margin:0 0 13px; }
+    .reveal a { color:var(--blue); text-underline-offset:.18em; }
+    .kicker { color:var(--blue); font-size:17px; font-weight:750; letter-spacing:.075em; text-transform:uppercase; }
+    .reveal .kicker { margin-bottom:9px; }
+    .reveal .intro { font-size:27px; max-width:1080px; }
+    .note, .reveal figcaption { font-size:20px; color:var(--muted); }
+    .reveal .note { margin-top:12px; }
+    .reveal .note:last-child { margin-bottom:0; }
+    .grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:27px; }
+    .figure-side { grid-template-columns:minmax(0,1.06fr) minmax(0,1fr); }
+    .wide-copy { grid-template-columns:minmax(0,1.23fr) minmax(0,1fr); }
+    .grid > * { min-width:0; }
+    .reveal pre {
+      box-sizing:border-box; width:100%; margin:0 0 9px; padding:13px 17px; overflow:auto;
+      border:1px solid var(--border); border-radius:6px; background:var(--code); color:var(--ink);
+      font:21px/1.23 ui-monospace,SFMono-Regular,Consolas,monospace; tab-size:4; text-align:left;
+    }
+    .reveal pre.output { background:var(--output); }
+    .reveal pre.compact { font-size:18px; }
+    .reveal pre:not(.scroll-code) code { white-space:pre-wrap; overflow-wrap:anywhere; }
+    .reveal :not(pre) > code { font-size:.86em; }
+    .reveal code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+    .reveal pre:last-child { margin-bottom:0; }
+    .reveal figure { margin:0; text-align:center; }
+    .reveal figcaption { margin-top:7px; text-align:left; line-height:1.25; }
+    .reveal img { display:block; width:auto; max-width:100%; max-height:460px; height:auto; margin:0 auto; }
+    .reveal .figure-tall img { max-height:465px; }
+    .reveal .panel { position:relative; aspect-ratio:1680/1248; overflow:hidden; }
+    .reveal .panel img {
+      position:absolute; top:0; left:0; width:200%; height:auto;
+      transform:translate(var(--left,0%),var(--top,0%)); max-width:none; max-height:none; margin:0;
+    }
+    .equation { font:34px/1.2 Georgia,serif; color:var(--blue); }
+    .card { padding:16px 19px; border:1px solid var(--border); border-left:5px solid var(--blue); border-radius:8px; background:white; }
+    .card + .card { margin-top:12px; }
+    .card.physics { border-left-color:var(--violet); }
+    .card.warning { border-left-color:var(--orange); background:var(--sand); }
+    .card p { font-size:23px; margin:0; }
+    .hero { min-height:720px; display:grid; align-content:center; color:#edf5ff; }
+    .hero .kicker { color:#8fd5f8; }
+    .hero h1 { max-width:1000px; margin-bottom:18px; }
+    .hero a { color:#d2edff; }
+    .hero .links { margin-top:19px; font-size:22px; }
+    .hero .route { display:flex; align-items:center; gap:12px; margin:17px 0 5px; font-size:20px; flex-wrap:wrap; }
+    .hero .route span { border:1px solid #7593ae; border-radius:5px; padding:9px 12px; }
+    .hero .subtle { color:#c3d5e7; font-size:19px; }
+    .reveal table { border-collapse:collapse; font-size:23px; width:100%; }
+    .reveal th,.reveal td { border-bottom:1px solid var(--border); padding:10px 12px; text-align:left; }
+    .reveal th { color:var(--blue); }
+    .scroll-code { max-height:450px; overscroll-behavior:contain; }
+    .appendix-nav { display:grid; grid-template-columns:1fr 1fr; gap:13px 24px; margin-top:23px; }
+    .appendix-nav a { padding:12px 15px; background:white; border:1px solid var(--border); border-radius:7px; }
+    .reveal .slide-number { background:var(--paper); color:var(--muted); }
+    .reveal .progress { color:var(--blue); }
+    .reveal .controls { color:var(--blue); }
+
+    .reveal .slides, .reveal figcaption, .reveal th, .reveal td { text-align:right; }
+    .reveal pre, .reveal code, .reveal .equation { direction:ltr; unicode-bidi:isolate; }
+    .reveal .equation { text-align:left; }
+    .reveal :not(pre) > code { display:inline-block; }
+    .reveal h1, .reveal h2, .kicker { letter-spacing:normal; }
+    .card { border-left:1px solid var(--border); border-right:5px solid var(--blue); }
+    .card.physics { border-right-color:var(--violet); }
+    .card.warning { border-right-color:var(--orange); }
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+<section data-background-color="#162c47" id="start">
+<div class="slide hero">
+<p class="kicker">البرمجة العلمية للفيزيائيين · الأسبوع 8</p>
+<h1>التصغير والملاءمة<br/>غير الخطية</h1>
+<p>كيف نختار اتجاه الانحدار، وكيف نعرف إن كانت النقطة التي وجدناها جوابًا جيّدًا؟</p>
+<div class="route"><span>نقرأ خطوط المستوى</span> ← <span>نخطو خطوة</span> ← <span>نمسح شبكة</span> ← <span>نلائم نموذج مهتزّ</span></div>
+<p class="links"><a href="../../examples/week08-examples-ar.jl">برنامج جوليا</a> · <a href="../notebooks/lecture_08-ar.ipynb">دفتر مع النتائج</a> · <a href="#/plotting-reference">كود الرسم الكامل</a></p>
+<p class="subtle">استخدموا مفاتيح الأسهم للتنقّل بين الشرائح. اضغطوا <code>Esc</code> لعرضها كلّها.</p>
+</div>
+</section>
+<section id="objective"><div class="slide">
+<p class="kicker">01 · سطح دالة الهدف</p><h2>نبدأ بقيمة يمكن التحقّق منها</h2>
+<div class="grid">
+<div>
+<pre data-source-lines="15–21"><code class="language-julia">objective(z) = (z[1] - 2)^2 + 4 * (z[2] + 1)^2
+# The minimum location we want to find (for verification)
+exact_minimum = [2.0, -1.0]
+# Initial guess location:
+start = [0.0, 0.0]
+
+println("Value at the starting point: ", objective(start)) # 8.0</code></pre>
+<pre class="output"><code>Value at the starting point: 8.0</code></pre>
+</div>
+<div class="card">
+<p class="equation">f(x, y) = (x − 2)² + 4(y + 1)²</p>
+<p>ينعدم المربّعان عند <strong dir="ltr">(2, −1)</strong>. يجعل المعامل أربعة القيمة ترتفع أسرع في اتجاه <em>y</em>.</p>
+</div>
+</div>
+<p class="note">الإحداثيات والقيم بلا وحدات. نعرف الحدّ الأدنى هنا، ويمكننا استخدامه للتحقّق من البحث.</p>
+</div></section>
+<section id="contours"><div class="slide">
+<p class="kicker">01 · سطح دالة الهدف</p><h2>نقرأ خطّ مستوى قبل أن نتحرّك</h2>
+<div class="grid figure-side">
+<div>
+<p>يصل كلّ قطع ناقص نقاطًا لها القيمة نفسها لـ <em>f</em>. تقع <code>(0, −1)</code> و<code>(2, 0)</code> على خط المستوى 4.</p>
+<pre class="compact"><code class="language-julia">using Plots
+x_grid = range(-1.0, 5.0; length=161)
+y_grid = range(-2.75, 1.1; length=161)
+levels = [0.25, 1, 2, 4, 8, 12]
+contours = contour(x_grid, y_grid,
+    (x, y) -&gt; objective([x, y]);
+    levels=levels, aspect_ratio=:equal)</code></pre>
+<p class="note">تُظهر شبكة الرسم شكل السطح. اختيار اتجاه الحركة قرار منفصل.</p>
+</div>
+<figure>
+<div class="panel"><img alt="الجزء أ: خطوط مستوى بيضوية ونقطة البداية والحدّ الأدنى الدقيق" src="week08-descent-paths.png"/></div>
+<figcaption>الجزء (أ) من مخرجات جوليا. تساوي مقياس المحورين يحافظ على الشكل.</figcaption>
+</figure>
+</div>
+</div></section>
+<section id="gradient"><div class="slide">
+<p class="kicker">02 · الانحدار الأشد</p><h2>في أي اتجاه ننزل؟</h2>
+<div class="grid figure-side">
+<div>
+<pre class="compact" data-source-lines="61–64"><code class="language-julia">gradient(z) = [2 * (z[1] - 2), 8 * (z[2] + 1)]
+g = gradient(start)
+println("Gradient at the start: ", g) # [-4.0, 8.0]
+println("Direction to the minimum: ", exact_minimum - start) # [2.0, -1.0]</code></pre>
+<pre class="output compact"><code>Gradient at the start: [-4.0, 8.0]
+Direction to the minimum: [2.0, -1.0]</code></pre>
+<p class="note">نثبّت أحد الإحداثيين ونشتقّ بالنسبة إلى الآخر. عند البداية يشير التدرّج صعودًا، عموديًا على خطّ المستوى.</p>
+</div>
+<figure>
+<div class="panel" style="--left:-50%"><img alt="الجزء ب: أسهم الصعود والنزول والاتجاه المختلف نحو الحدّ الأدنى" src="week08-descent-paths.png"/></div>
+<figcaption>يصنع عكس التدرّج والخط نحو الحدّ الأدنى زاويتين مختلفتين.</figcaption>
+</figure>
+</div>
+</div></section>
+<section id="equal-moves"><div class="slide">
+<p class="kicker">02 · الانحدار الأشد</p><h2>نقارن حركات متساوية الطول</h2>
+<figure>
+<img alt="ثلاثة أسهم طول كلّ منها 0.5 على خريطة مستوى، والتغيّر المتوقّع والدقيق في دالة الهدف" src="figures/week08-steepest-direction.png"/>
+<figcaption>يعطي عكس التدرّج أكبر انخفاض إلى الرتبة الأولى. الدوائر المفرغة للتقدير، والمعيّنات للتغيّر الفعلي. التغيّر على المماس صفريّ إلى الرتبة الأولى، لكن نقطة النهاية أعلى قليلًا.</figcaption>
+</figure>
+</div></section>
+<section id="one-step"><div class="slide">
+<p class="kicker">02 · الانحدار الأشد</p><h2>نجري التحديث الأول</h2>
+<div class="grid figure-side">
+<div>
+<p class="equation">z<sub>new</sub> = z − α∇f(z)</p>
+<pre class="compact" data-source-lines="193–196"><code class="language-julia">step = 0.2
+first_step = start - step * g
+println("First step: ", round.(first_step; digits=2)) # [0.8, -1.6]
+println("Value after one step: ", round(objective(first_step); digits=2)) # 2.88</code></pre>
+<pre class="output compact"><code>First step: [0.8, -1.6]
+Value after one step: 2.88</code></pre>
+<p class="note">يضرب معدل التعلّم α التدرّج. طول الخطوة <span dir="ltr">α‖∇f‖</span>.</p>
+</div>
+<figure>
+<div class="panel" style="--top:-50%"><img alt="الجزء ج: التحديث الأول الفعلي من الأصل إلى 0.8 وسالب 1.6" src="week08-descent-paths.png"/></div>
+<figcaption>تنخفض القيمة رغم تجاوز إحداثي <em>y</em> للحدّ الأدنى.</figcaption>
+</figure>
+</div>
+</div></section>
+<section id="repeat"><div class="slide">
+<p class="kicker">02 · الانحدار الأشد</p><h2>نعيد حساب التدرّج ونكرّر الخطوة</h2>
+<div class="grid figure-side">
+<div>
+<pre class="compact" data-source-lines="213–218"><code class="language-julia">path = [start, first_step]
+for _ in 2:8
+    current = last(path)
+    push!(path, current - step * gradient(current))
+end
+println("First four objective values: ", round.(objective.(path[1:4]); digits=4))</code></pre>
+<pre class="output compact"><code>First four objective values: [8.0, 2.88, 1.0368, 0.3732]</code></pre>
+<p class="note">يُضرب الخطأ الرأسي <span dir="ltr">y + 1</span> في <span dir="ltr">1 − 8α</span>. عند <span dir="ltr">α = 0.2</span> يكون العامل <span dir="ltr">−0.6</span>، فتنقلب الإشارة ويصغر الخطأ.</p>
+</div>
+<figure>
+<div class="panel" style="--top:-50%;--left:-50%"><img alt="الجزء د: ثمانية تحديثات متعرّجة نحو الحدّ الأدنى" src="week08-descent-paths.png"/></div>
+<figcaption>كلّ طرح ينشئ متجهًا جديدًا، فتحافظ العناصر السابقة في <code>path</code> على قيمها.</figcaption>
+</figure>
+</div>
+</div></section>
+<section id="solver"><div class="slide">
+<p class="kicker">02 · الانحدار الأشد</p><h2>نحوّل التحديث المتكرّر إلى دالة حلّ</h2>
+<pre class="compact" data-source-lines="3, 253–263"><code class="language-julia">using LinearAlgebra: norm
+
+function steepest_descent(f, grad, x0; step, tol=1e-6, maxiter=500)
+    x = float.(x0)
+    iterations = 0
+    g = grad(x)
+    while iterations &lt; maxiter &amp;&amp; norm(g) &gt; tol
+        x = x - step * g
+        iterations += 1
+        g = grad(x)
+    end
+    return (minimizer=x, objective=f(x), iterations=iterations, converged=norm(g) &lt;= tol)
+end</code></pre>
+<p class="note">يوفّر المستدعي دالتين. نفحص التدرّج عند البداية وبعد كلّ تحديث. يعيد الصفّ المسمّى نقطة النهاية وما إذا تحقّق شرط التدرّج.</p>
+</div></section>
+<section id="stopping"><div class="slide">
+<p class="kicker">02 · الانحدار الأشد</p><h2>نتحقّق من سبب توقّف البحث</h2>
+<pre class="compact"><code class="language-julia">descent = steepest_descent(objective, gradient, start; step=step)
+at_minimum = steepest_descent(objective, gradient, exact_minimum; step=step)
+limited = steepest_descent(objective, gradient, start; step=step, maxiter=2)
+too_large = steepest_descent(objective, gradient, start; step=0.3, maxiter=8)
+
+println("Endpoint: ", round.(descent.minimizer; digits=6))
+println("Start at minimum: ", (at_minimum.iterations, at_minimum.converged))
+println("Budget of 2: ", (limited.iterations, limited.converged))
+println("Overshot: ", too_large.objective &gt; objective(start))</code></pre>
+<pre class="output compact"><code>Endpoint: [2.0, -1.0]
+Start at minimum: (0, true)
+Budget of 2: (2, false)
+Overshot: true</code></pre>
+<p class="note">تعني <code>converged</code> أن التدرّج صغير بما يكفي. قد يكون التدرّج صغيرًا أيضًا عند حدّ أقصى أو نقطة سرج.</p>
+</div></section>
+<section id="centered"><div class="slide">
+<p class="kicker">03 · التدرّج العددي</p><h2>نختبر إحداثيًا واحدًا في كلّ مرة</h2>
+<p class="equation">∂f/∂x<sub>i</sub> ≈ [f(x + he<sub>i</sub>) − f(x − he<sub>i</sub>)] / (2h)</p>
+<pre class="compact" data-source-lines="290–301"><code class="language-julia">function numerical_gradient(f, x; h=1e-5)
+    g = zeros(length(x))
+    point = float.(x)
+    for i in eachindex(point)
+        plus, minus = copy(point), copy(point)
+        plus[i] += h
+        minus[i] -= h
+        g[i] = (f(plus) - f(minus)) / (2 * h)
+    end
+    return g
+end</code></pre>
+<p class="note">أنشئوا نسختين مستقلّتين. إذا شارك <code>plus = point</code> المتجه نفسه، فسيغيّر تعديل إحداثي نقطة البحث التي أردنا اختبارها.</p>
+</div></section>
+<section id="numeric-run"><div class="slide">
+<p class="kicker">03 · التدرّج العددي</p><h2>نستبدل التدرّج بتقدير عددي</h2>
+<pre data-source-lines="303–306"><code class="language-julia">estimated = x -&gt; numerical_gradient(objective, x)
+numerical_descent = steepest_descent(objective, estimated, start; step=step)
+println("Numerical gradient at the start: ", round.(estimated(start); digits=6))
+println("Numerical-gradient result: ", round.(numerical_descent.minimizer; digits=6))</code></pre>
+<pre class="output"><code>Numerical gradient at the start: [-4.0, 8.0]
+Numerical-gradient result: [2.0, -1.0]</code></pre>
+<div class="card"><p>يتّفق التقدير العددي مع الحساب اليدوي للدالة التربيعية، وتصل دالة الحلّ نفسها إلى النقطة ذاتها.</p></div>
+</div></section>
+<section id="probe"><div class="slide">
+<p class="kicker">03 · التدرّج العددي</p><h2>نقيس الميل ثم نحدّث النقطة</h2>
+<div class="grid wide-copy">
+<div>
+<pre class="compact" data-source-lines="320–326"><code class="language-julia">cubic(x) = x[1]^3
+near_flat = [0.001]
+for h in (0.01, 0.0001)
+    slope = (numerical_gradient(cubic, near_flat; h=h))[1]  # one dimension: ∇ -&gt; slope
+    println("Cubic slope with h = ", h, ": ", round(slope; digits=9))
+end
+println("Exact cubic slope there: ", 3 * near_flat[1]^2) # 0.000003</code></pre>
+<pre class="output compact"><code>Cubic slope with h = 0.01: 0.000103
+Cubic slope with h = 0.0001: 3.01e-6
+Exact cubic slope there: 3.0e-6</code></pre>
+<p class="note">تقدير الفرق المركزي لـ <span dir="ltr">x³</span> هو <span dir="ltr">3x² + h²</span>. تخفي مسافة اختبار كبيرة الميل الصغير، وقد يضيعه التقريب مع مسافة صغيرة جدًا.</p>
+</div>
+<figure><img alt="منحنى تكعيبي ومماس شبه مسطّح وقاطع أشدّ ميلًا بين نقطتي اختبار متباعدتين" src="figures/week08-derivative-probe.png"/><figcaption>يقيس <em>h</em> الميل، ويحرّك <span dir="ltr">−α∇f</span> نقطة البحث.</figcaption></figure>
+</div>
+</div></section>
+<section id="double-well"><div class="slide">
+<p class="kicker">04 · ننظر أبعد من بداية واحدة</p><h2>بدايتان وحدّان أدنى محليّان</h2>
+<div class="grid wide-copy">
+<div>
+<pre class="compact" data-source-lines="360–366"><code class="language-julia">well(x) = (x^2 - 1)^2 + 0.3 * x
+well_loss(z) = well(z[1])
+well_gradient(z) = [4 * z[1] * (z[1]^2 - 1) + 0.3]
+left_well = steepest_descent(well_loss, well_gradient, [-0.8]; step=0.05)
+right_well = steepest_descent(well_loss, well_gradient, [0.8]; step=0.05)
+println("Left local result: ", round.(left_well.minimizer; digits=4))
+println("Right local result: ", round.(right_well.minimizer; digits=4))</code></pre>
+<pre class="output compact"><code>Left local result: [-1.0356]
+Right local result: [0.9601]</code></pre>
+<p class="note">من <span dir="ltr">+0.8</span> يستقرّ الحلّ في قاع البئر الأقل عمقًا. الميل لا يقوده إلى عبور التلّ.</p>
+</div>
+<figure><img alt="بئر مزدوجة مائلة وسهمان من نقطتي البداية نحو بئرين مختلفتين" src="figures/week08-double-well.png"/><figcaption>يُظهر السهمان التحديثين الأولين، وتشير المعيّنات إلى نهايتي البحث.</figcaption></figure>
+</div>
+</div></section>
+<section id="scan"><div class="slide">
+<p class="kicker">04 · ننظر أبعد من بداية واحدة</p><h2>نمسح شبكة ثم نحسّن أفضل عيّنة</h2>
+<pre data-source-lines="371–379"><code class="language-julia">scan_x = range(-2.0, 2.0; length=121)
+scan_values = well.(scan_x)
+scan_index = argmin(scan_values) # The index of the smallest entry in this vector.
+scan_best = scan_x[scan_index]
+refined = steepest_descent(well_loss, well_gradient, [scan_best]; step=0.05)
+println(
+    "Best grid point, then refined: ",
+    round.([scan_best, (refined.minimizer)[1]]; digits=4),
+)</code></pre>
+<pre class="output"><code>Best grid point, then refined: [-1.0333, -1.0356]</code></pre>
+<p class="note">تعطي <code>argmin</code> فهرس أصغر قيمة. الإحداثي الأول عيّنة من الشبكة، والثاني نتيجة الانحدار المحلي. وقد تفوت الشبكة بئرًا ضيّقة بين نقاطها.</p>
+</div></section>
+<section id="grid-search"><div class="slide">
+<p class="kicker">04 · ننظر أبعد من بداية واحدة</p><h2>نرى البحث يغادر الشبكة</h2>
+<figure><img alt="ستّ عيّنات من الشبكة على اليسار وتكبير للانحدار من النقطة المختارة على اليمين" src="figures/week08-grid-search.png"/><figcaption>نستخدم هنا ستّ عيّنات كي تظهر كلّ واحدة. يختار المسح <span dir="ltr">−0.9</span> (معيّن برتقالي). على اليمين تقترب التحديثات الثلاثة الأولى من النتيجة قرب <span dir="ltr">−1.0356</span> (نجمة خضراء).</figcaption></figure>
+</div></section>
+<section id="oscillator"><div class="slide">
+<p class="kicker">05 · الملاءمة غير الخطية</p><h2>أيّ حركة كان يمكن أن تولّد العينات؟</h2>
+<div class="grid">
+<div class="card physics">
+<p class="equation">x(t) = c + A cos(ωt)</p>
+<p>تسحب قوّة إرجاع خطية نحو <em>c</em>. نفترض سرعة ابتدائية صفرًا، ودون تخميد أو ضجيج في العينات. إذن <span dir="ltr">x(0) = c + A</span>.</p>
+</div>
+<div>
+<p><strong><em>c</em></strong>: موضع الاتزان (متر)<br/><strong><em>A</em></strong>: الإزاحة الابتدائية عن الاتزان مع إشارتها (متر)<br/><strong>ω</strong>: التردّد الزاوي (راديان في الثانية)</p>
+<p class="note">الزمن <em>t</em> بالثانية، و<em>x</em> بالمتر على المحور المختار. الدور <span dir="ltr">2π/ω</span> عندما <span dir="ltr">ω &gt; 0</span>. الانجراف أو التخميد أو طور ابتدائي مختلف يحتاج إلى نموذج آخر.</p>
+</div>
+</div>
+</div></section>
+<section id="ref"><div class="slide">
+<p class="kicker">05 · الملاءمة غير الخطية</p><h2>نبثّ الأزمنة ونثبّت المعاملات</h2>
+<div class="grid">
+<div>
+<pre class="compact" data-source-lines="543–547"><code class="language-julia">let x = [1, 2], p = [10, 20]
+    f(x, p) = x + sum(p)
+    println("Paired broadcast: ", f.(x, p)) # [11, 22]
+    println("Fixed vector: ", f.(x, Ref(p))) # [31, 32]
+end</code></pre>
+<pre class="output compact"><code>Paired broadcast: [11, 22]
+Fixed vector: [31, 32]</code></pre>
+</div>
+<div class="card">
+<h3>ماذا تتلقّى <code>f</code>؟</h3>
+<p><code>f.(x, p)</code>: الاستدعاءان <code>f(1, 10)</code> و<code>f(2, 20)</code>.</p>
+<p><code>f.(x, Ref(p))</code>: الاستدعاءان <code>f(1, p)</code> و<code>f(2, p)</code>.</p>
+</div>
+</div>
+<p class="note">هكذا نمرّر المتجه كاملًا <code>[c, A, ω]</code> لكلّ زمن من أزمنة العينات.</p>
+</div></section>
+<section id="loss"><div class="slide">
+<p class="kicker">05 · الملاءمة غير الخطية</p><h2>نحوّل البواقي إلى قيمة واحدة</h2>
+<pre class="compact"><code class="language-julia">model(t, parameters) = parameters[1] + parameters[2] * cos(parameters[3] * t)
+times = collect(0.0:0.25:6.0)
+true_parameters = [0.4, 1.2, 2.3]
+readings = model.(times, Ref(true_parameters))
+
+function fit_loss(parameters, times, readings)
+    residuals = readings - model.(times, Ref(parameters))
+    return sum(abs2, residuals) / length(readings)
+end
+println((length(readings), first(readings), fit_loss(true_parameters, times, readings)))</code></pre>
+<pre class="output compact"><code>(25, 1.6, 0.0)</code></pre>
+<p class="note">لدينا 25 عيّنة، أوّلها عند 1.6 متر. تعطي المعاملات التي ولّدتها متوسط مربع خطأ يساوي صفرًا. الوحدة هي المتر المربّع.</p>
+</div></section>
+<section id="single-start"><div class="slide">
+<p class="kicker">05 · الملاءمة غير الخطية</p><h2>نلائم المنحنى من تخمين واحد</h2>
+<pre class="compact" data-source-lines="562–570"><code class="language-julia">loss = p -&gt; fit_loss(p, times, readings)
+fit_gradient = p -&gt; numerical_gradient(loss, p)
+guess = [0.0, 0.6, 4.0]
+fit_step = 0.03
+fit_budget = 1500
+one_fit = steepest_descent(loss, fit_gradient, guess; step=fit_step, maxiter=fit_budget)
+println("One-start parameters: ", round.(one_fit.minimizer; digits=4))
+println("One-start loss (m²): ", round(one_fit.objective; digits=6))
+println("One-start converged: ", one_fit.converged)</code></pre>
+<pre class="output compact"><code>One-start parameters: [0.504, 0.1571, 3.5594]
+One-start loss (m²): 0.712799
+One-start converged: true</code></pre>
+<p class="note">تلتقط الدالة <code>loss</code> البيانات وتغيّر متجه المعاملات وحده. تحقّق شرط التدرّج، لكن السعة الصغيرة تُبقي بواقي كبيرة.</p>
+</div></section>
+<section id="multistart"><div class="slide tight">
+<p class="kicker">05 · الملاءمة غير الخطية</p><h2>نعطي الانحدار 64 فرصة</h2>
+<pre class="compact" data-source-lines="577–591"><code class="language-julia">n = 4
+offsets = range(-0.2, 0.8; length=n)
+amplitudes = range(0.5, 1.7; length=n)
+frequencies = range(1.4, 4.4; length=n)
+starts = [[c, a, w] for c in offsets for a in amplitudes for w in frequencies]
+fits = [
+    steepest_descent(loss, fit_gradient, p; step=fit_step, maxiter=fit_budget) for
+    p in starts
+]
+best_index = argmin([fit.objective for fit in fits])
+best_fit = fits[best_index]
+println("Starting points tried: ", length(starts)) # 64
+println("Best multistart parameters: ", round.(best_fit.minimizer; digits=4))
+println("Best multistart loss (m²): ", round(best_fit.objective; sigdigits=4))
+println("Best multistart converged: ", best_fit.converged)</code></pre>
+<pre class="output compact"><code>Starting points tried: 64
+Best multistart parameters: [0.4, 1.2, 2.3]
+Best multistart loss (m²): 4.796e-13
+Best multistart converged: true</code></pre>
+<p class="note">أربع قيم لكلّ محور من المحاور الثلاثة تعطي <span dir="ltr">4³</span> بدايات. يمكن لكلّ تشغيل مغادرة الشبكة. قارنوا الخسائر النهائية للتشغيلات.</p>
+</div></section>
+<section id="residuals"><div class="slide">
+<p class="kicker">05 · الملاءمة غير الخطية</p><h2>نفحص المنحنيات والبواقي</h2>
+<figure class="figure-tall"><img alt="عينات المهتزّ وثلاثة منحنيات فوق رسم البواقي" src="figures/week08-oscillator-fit.png"/><figcaption>تفشل ملاءمة البداية الواحدة (البرتقالي) في التقاط السعة. تتّبع أفضل ملاءمة متعددة البدايات (الأخضر) العينات وتترك بواقي قريبة من الصفر.</figcaption></figure>
+</div></section>
+<section id="basins"><div class="slide">
+<p class="kicker">05 · الملاءمة غير الخطية</p><h2>من أين جاءت الملاءمة الأفضل؟</h2>
+<figure><img alt="أربع مجموعات لتردّدات البداية والخسائر النهائية لست عشرة بداية في كلّ مجموعة على مقياس لوغاريتمي" src="figures/week08-multistart.png"/><figcaption>في كلّ مجموعة 16 تركيبًا للمركز والسعة، موزّعة أفقيًا كي تظهر. في هذا التشغيل تصل البدايات قرب 2.4 راديان في الثانية إلى حوض الخسارة الصغيرة.</figcaption></figure>
+</div></section>
+<section id="optim-local"><div class="slide">
+<p class="kicker">06 · Optim وفحوص فيزيائية</p><h2>نطلب من Optim إجراء البحث المحلي</h2>
+<pre class="compact"><code class="language-julia">using Optim
+optim_start = [1.0, 1.0, 0.1]
+local_result = Optim.optimize(loss, optim_start, Optim.GradientDescent())
+optim_fits = [Optim.optimize(loss, p, Optim.GradientDescent()) for p in starts]
+best_optim = optim_fits[argmin(Optim.minimum.(optim_fits))]
+
+for result in (local_result, best_optim)
+    println(round.(Optim.minimizer(result); digits=4), "  ",
+            round(Optim.minimum(result); sigdigits=5), "  ",
+            Optim.converged(result))
+end</code></pre>
+<pre class="output compact"><code>[0.5132, -0.2554, 1.5415]  0.69193  true
+[0.4, 1.2, 2.3]  1.9816e-17  true</code></pre>
+<p class="note">تعرض الأعمدة المعاملات والخسارة وعلامة التقارب. تقدّر <code>Optim</code> المشتقّات هنا، وتظلّ نقطة البداية مهمّة.</p>
+</div></section>
+<section id="annealing"><div class="slide">
+<p class="kicker">06 · Optim وفحوص فيزيائية</p><h2>نستكشف بالتلدين ونحسّن بـ BFGS</h2>
+<pre class="compact"><code class="language-julia">using Random: seed!
+seed!(8)
+short_anneal = Optim.optimize(
+    loss, optim_start, Optim.SimulatedAnnealing(), Optim.Options(; iterations=1000)
+)
+seed!(8)
+long_anneal = Optim.optimize(
+    loss, optim_start, Optim.SimulatedAnnealing(), Optim.Options(; iterations=10000)
+)
+# BFGS estimates curvature from gradient changes to refine locally.
+polished = Optim.optimize(loss, Optim.minimizer(long_anneal), Optim.BFGS())
+for result in (short_anneal, long_anneal, polished)
+    println(round.(Optim.minimizer(result); digits=4), "  ",
+            round(Optim.minimum(result); sigdigits=5))
+end</code></pre>
+<pre class="output compact"><code>[0.4701, 0.9047, 2.3049]  0.04626
+[0.4677, 1.2034, 22.8536]  0.0083633
+[0.4, 1.2, 22.8327]  3.6678e-16</code></pre>
+<p class="note">يقبل التلدين حركات صاعدة أحيانًا. تستخدم <code>BFGS</code> تغيّرات التدرّج للتحسين المحلي. الخسارة بعد التحسين ضئيلة، لكن التردّد أعلى بكثير ممّا أدخلناه.</p>
+</div></section>
+<section id="alias"><div class="slide">
+<p class="kicker">06 · Optim وفحوص فيزيائية</p><h2>تردّدان والعينات نفسها</h2>
+<figure><img alt="منحنيا جيب تمام سريع وبطيء يتّفقان عند النقاط السوداء ويختلفان بينها" src="figures/week08-optim.png"/><figcaption>عند <span dir="ltr">t<sub>i</sub> = iΔt</span>، نجد <span dir="ltr">cos[(2π/Δt − ω)t<sub>i</sub>] = cos(ωt<sub>i</sub>)</span>. بفاصل 0.25 ثانية يتطابق التردّدان 2.3 و22.8327 راديان في الثانية عند العينات. قياس آخر على الجدول نفسه لن يميّز بينهما.</figcaption></figure>
+</div></section>
+<section id="handoff"><div class="slide">
+<p class="kicker">الأسبوع 8 · ماذا نفعل الآن؟</p><h2>نختار الفحص التالي</h2>
+<div class="grid">
+<div>
+<div class="card"><h3>الواجب الأساسي</h3><p><a href="../HW8-ar.pdf">ابنوا حالًّا بالانحدار الأشدّ</a> واستخدموا سجلّ قيم الهدف لتشخيص خطوة أكبر من اللازم.</p></div>
+<div class="card physics"><h3>مسألة إضافية اختيارية</h3><p><a href="../Bonus8-ar.pdf">المسار الأسرع ينحني</a>: جدوا بـ <code>Optim</code> مسارًا أسرع للضوء في الغلاف الجوي وسلّموا رسمًا واحدًا بصيغة <code>PNG</code>.</p></div>
+</div>
+<div class="card warning"><h3>للتوسّع</h3><p>جرّبوا القياس في منتصف المسافة الزمنية بين عينتين أصليتين. هل يظلّ التنبّؤان متّفقين؟</p></div>
+</div>
+<p class="note">تساوي المسألة الإضافية ثلث نقطة في العلامة النهائية. المسألة والتوسّع اختياريان، ولن تُختبر مادة تظهر فيهما وحدهما.</p>
+<p class="note"><a href="#/plotting-reference">افتحوا مقاطع الرسم الكاملة</a> · <a href="#/start">العودة إلى البداية</a></p>
+</div></section>
+<section id="plotting-reference"><div class="slide">
+<p class="kicker">ملحق · الكود المرجعي</p><h2>كود جوليا الكامل للرسم</h2>
+<p>هذه المقاطع من برنامج المحاضرة. شغّلوها بالترتيب نفسه حتى تكون البيانات وكائنات الرسم المطلوبة موجودة. مرّروا داخل صندوق الكود لقراءته كاملًا.</p>
+<div class="appendix-nav">
+<a href="#/plot-contour">شبكة خطوط المستوى</a><a href="#/plot-directions">شرح بياني مفصّل</a>
+<a href="#/plot-steps">خطوة واحدة والمسار الكامل</a><a href="#/plot-probe">تقدير المشتقّة والمماس</a>
+<a href="#/plot-grid">البئر المزدوجة وتحسين عيّنة الشبكة</a><a href="#/plot-fit">ملاءمة المهتزّ وأحواض الجذب</a>
+<a href="#/plot-optim">تشغيلات Optim ورسم التباس التردّدات</a><a href="../../examples/week08-examples-ar.jl">برنامج المحاضرة الكامل</a>
+</div>
+</div></section>
+<section id="plot-contour"><div class="slide">
+<p class="kicker">ملحق · كود الرسم</p><h2>نبني خريطة خطوط المستوى</h2>
+<pre class="scroll-code compact" data-noswipe="" tabindex="0"><code class="language-julia">using LinearAlgebra: dot, norm
+using Plots
+Plots.default(; fontfamily="sans-serif", linewidth=2, gridalpha=0.18, dpi=160, frame=:box)
+
+begin
+    # These ranges give the coordinates where Plots samples the objective.
+    x_grid = range(-1.0, 5.0; length=161)
+    y_grid = range(-2.75, 1.1; length=161)
+    levels = [0.25, 1, 2, 4, 8, 12]
+    contours = contour(
+        x_grid,
+        y_grid,
+        (x, y) -&gt; objective([x, y]);
+        levels=levels,
+        color=:gray,
+        colorbar=false,
+        contour_labels=true,
+        aspect_ratio=:equal,
+        xlabel="x",
+        ylabel="y",
+        legend=:topright,
+        xlims=(first(x_grid), last(x_grid)),
+        ylims=(first(y_grid), last(y_grid)),
+    )
+    scatter!(contours, [start[1]], [start[2]]; label="Start", color=:black)
+    scatter!(contours, [2.0], [-1.0]; label="Minimum", marker=:star5, color=:purple)
+end</code></pre>
+<p class="note">الناتج: <a href="#/contours">خريطة خطوط المستوى</a>.</p>
+</div></section>
+<section id="plot-directions"><div class="slide">
+<p class="kicker">ملحق · كود الرسم</p><h2>شرح بياني مفصّل</h2>
+<pre class="scroll-code compact" data-noswipe="" tabindex="0"><code class="language-julia">begin
+    # Copy the original so we can keep a panel without arrows.
+    gradient_view = deepcopy(contours)
+    # Scale these arrows for visibility. The next panel uses the actual step.
+    for (direction, label, color) in ((g, "Gradient", :red), (-g, "Downhill", :blue))
+        tip = start + 0.12 * direction
+        plot!(
+            gradient_view,
+            [start[1], tip[1]],
+            [start[2], tip[2]];
+            arrow=true,
+            label=label,
+            color=color,
+            linewidth=2,
+        )
+    end
+    plot!(gradient_view, [0, 2], [0, -1]; linestyle=:dash, label="Toward minimum")
+
+    # Hold distance fixed so the comparison depends on direction alone.
+    let distance = 0.5
+        toward_minimum = exact_minimum - start
+        tangent = [g[2], -g[1]]
+        directions = (-g, toward_minimum, tangent)
+        colors = (:royalblue, :darkorange, :seagreen)
+        labels = ("A", "B", "C")
+        names = ["C  Tangent", "B  Toward minimum", "A  Negative gradient"]
+        local_grid = range(-0.7, 0.7; length=161)
+        arrows = contour(
+            local_grid,
+            local_grid,
+            (x, y) -&gt; objective([x, y]);
+            levels=[4, 6, 8, 10, 12, 14],
+            color=:gray,
+            colorbar=false,
+            contour_labels=true,
+            aspect_ratio=:equal,
+            xlabel="x",
+            ylabel="y",
+            xlims=(-0.7, 0.7),
+            ylims=(-0.7, 0.7),
+            legend=false,
+        )
+        angles = range(0.0, 2π; length=181)
+
+        # This adds the dashed circle:
+        plot!(
+            arrows,
+            start[1] .+ distance .* cos.(angles),
+            start[2] .+ distance .* sin.(angles);
+            color=:gray,
+            linestyle=:dash,
+        )
+
+        changes = plot(;
+            xlabel="Change in objective",
+            yticks=(1:3, names),
+            xlims=(-4.9, 0.85),
+            ylims=(0.5, 4.0),
+            xticks=-4:0,
+            legend=:topright,
+            legend_columns=2,
+        )
+        # Add a vertical line to the graph:
+        vline!(changes, [0.0]; label=false, color=:gray, linestyle=:dash)
+        for (i, (direction, color, label)) in enumerate(zip(directions, colors, labels))
+            displacement = distance * direction / norm(direction)
+            tip = start + displacement
+            plot!(
+                arrows,
+                [start[1], tip[1]],
+                [start[2], tip[2]];
+                arrow=true,
+                color=color,
+                linewidth=3,
+            )
+            label_position = start + 1.18 * displacement
+            annotate!(arrows, label_position[1], label_position[2], text(label, 11, color))
+
+            linear_change = dot(g, displacement)
+            exact_change = objective(tip) - objective(start)
+            row = 4 - i
+            plot!(
+                changes, [linear_change, exact_change], [row, row]; color=color, label=false
+            )
+            scatter!(
+                changes,
+                [linear_change],
+                [row];
+                marker=:circle,
+                color=:white,
+                markerstrokecolor=color,
+                markerstrokewidth=2,
+                markersize=5,
+                label=i == 1 ? "Linear estimate" : false,
+            )
+            scatter!(
+                changes,
+                [exact_change],
+                [row];
+                marker=:diamond,
+                color=color,
+                markerstrokewidth=0,
+                markersize=6,
+                label=i == 1 ? "Exact change" : false,
+            )
+        end
+        scatter!(arrows, [start[1]], [start[2]]; color=:black, markersize=4)
+        annotate!(arrows, -0.58, 0.59, text("(a)", 11, :black))
+        annotate!(changes, -4.61, 3.78, text("(b)", 11, :black))
+        p = plot(
+            arrows,
+            changes;
+            layout=grid(1, 2; widths=[0.41, 0.59]),
+            size=(1020, 430),
+            left_margin=4Plots.mm,
+            bottom_margin=4Plots.mm,
+        )
+        savefig(p, joinpath(@__DIR__, "week08-steepest-direction.png"))
+        display(p)
+    end
+end</code></pre>
+<p class="note">النتائج: <a href="#/gradient">اتجاهات التدرّج</a> و<a href="#/equal-moves">حركات متساوية الطول</a>.</p>
+</div></section>
+<section id="plot-steps"><div class="slide">
+<p class="kicker">ملحق · كود الرسم</p><h2>نرسم التحديث والمسار</h2>
+<pre class="scroll-code compact" data-noswipe="" tabindex="0"><code class="language-julia">begin
+    one_step = deepcopy(contours)
+    plot!(
+        one_step,
+        [start[1], first_step[1]],
+        [start[2], first_step[2]];
+        arrow=true,
+        label="First update",
+        linewidth=2,
+    )
+    scatter!(one_step, [first_step[1]], [first_step[2]]; label="New point")
+end
+
+# Recompute the gradient at each new point. Each subtraction returns a new
+# vector, so the vector already in the path is not changed by the next update.
+path = [start, first_step]
+for _ in 2:8
+    current = last(path)
+    push!(path, current - step * gradient(current))
+end
+println("First four objective values: ", round.(objective.(path[1:4]); digits=4))
+# The path zigzags: y + 1 is multiplied by 1 - 8α. At α = 0.2, the
+# factor is -0.6. At α = 0.3, it is -1.4 and the vertical error grows.
+
+begin
+    many_steps = deepcopy(contours)
+    plot!(
+        many_steps,
+        first.(path),
+        last.(path);
+        marker=:circle,
+        markersize=3,
+        linewidth=2,
+        label="Eight updates",
+    )
+    # use layout to show several plots together
+    panels = (contours, gradient_view, one_step, many_steps)
+    for (panel, label) in zip(panels, ("(a)", "(b)", "(c)", "(d)"))
+        annotate!(panel, -0.78, 0.82, text(label, 12, :black))
+    end
+    p = plot(panels...; layout=(2, 2), size=(1050, 780))
+    savefig(p, joinpath(@__DIR__, "week08-descent-paths.png"))
+    display(p)
+end</code></pre>
+<p class="note">النتائج: <a href="#/one-step">التحديث الأول</a> و<a href="#/repeat">ثمانية تحديثات</a>. <a href="week08-descent-paths.png">افتحوا الأجزاء الأربعة للشكل</a>.</p>
+</div></section>
+<section id="plot-probe"><div class="slide">
+<p class="kicker">ملحق · كود الرسم</p><h2>نرسم القاطع والمماس</h2>
+<pre class="scroll-code compact" data-noswipe="" tabindex="0"><code class="language-julia">begin
+    x = near_flat[1]
+    probe_points = range(-0.010, 0.013; length=301)
+    p = plot(
+        probe_points,
+        t -&gt; cubic([t]);
+        label="Cubic",
+        xlabel="Coordinate x",
+        ylabel="Objective",
+        size=(760, 450),
+    )
+    # This is the real slope:
+    plot!(
+        p,
+        probe_points,
+        t -&gt; cubic([x]) + 3 * x^2 * (t - x);
+        label="Tangent at x = 0.001",
+        linestyle=:dash,
+    )
+    # This is the slope we get from a finite h=0.01
+    wide_probe = [x - 0.01, x + 0.01]
+    plot!(p, wide_probe, wide_probe .^ 3; label="Secant for h = 0.01", marker=:circle)
+    scatter!(p, [x], [cubic([x])]; label="Current point", color=:black)
+    savefig(p, joinpath(@__DIR__, "week08-derivative-probe.png"))
+    display(p)
+end</code></pre>
+<p class="note">الناتج: <a href="#/probe">أثر مسافة اختبار كبيرة</a>.</p>
+</div></section>
+<section id="plot-grid"><div class="slide">
+<p class="kicker">ملحق · كود الرسم</p><h2>نرسم البئرين ومسح النقاط الست</h2>
+<pre class="scroll-code compact" data-noswipe="" tabindex="0"><code class="language-julia">begin
+    p = plot(
+        scan_x,
+        scan_values;
+        xlabel="x",
+        ylabel="Objective",
+        label="Objective",
+        xlims=(-1.55, 1.55),
+        ylims=(-0.48, 2.4),
+        size=(760, 450),
+    )
+    runs = ((-0.8, left_well, :darkorange), (0.8, right_well, :green))
+    for (initial, result, color) in runs
+        # Draw the first actual step along the horizontal coordinate.
+        next = initial - 0.05 * only(well_gradient([initial]))
+        plot!(
+            p,
+            [initial, next],
+            [well(initial), well(next)];
+            arrow=true,
+            color=color,
+            label="First update from $initial",
+            linewidth=3,
+        )
+        scatter!(
+            p,
+            result.minimizer,
+            [result.objective];
+            label=false,
+            color=color,
+            marker=:diamond,
+            markersize=7,
+        )
+    end
+    scatter!(p, [scan_best], [well(scan_best)]; label="Best sampled point", marker=:x)
+    savefig(p, joinpath(@__DIR__, "week08-double-well.png"))
+    display(p)
+
+    # Six samples leave a visible gap between the best grid point and the minimum.
+    let coarse_grid = range(-1.5, 1.5; length=6)
+        scores = well.(coarse_grid)
+        best_index = argmin(scores)
+        best_x = coarse_grid[best_index]
+        landscape = range(-1.55, 1.55; length=401)
+        sample_color = :royalblue
+        best_color = :darkorange
+        refine_color = :seagreen
+        scan_plot = plot(;
+            xlabel="x",
+            ylabel="Objective",
+            xticks=collect(coarse_grid),
+            ylims=(-0.45, 2.75),
+            legend=:top,
+            legend_columns=2,
+        )
+        vline!(
+            scan_plot,
+            collect(coarse_grid);
+            color=:gray,
+            linestyle=:dot,
+            linewidth=1,
+            linealpha=0.65,
+            label=false,
+        )
+        plot!(scan_plot, landscape, well.(landscape); color=:gray, label="Objective curve")
+        scatter!(scan_plot, coarse_grid, scores; color=sample_color, label="Grid samples")
+        scatter!(
+            scan_plot,
+            [best_x],
+            [scores[best_index]];
+            color=best_color,
+            marker=:diamond,
+            markersize=7,
+            label="Best sample",
+        )
+
+        refinement = steepest_descent(well_loss, well_gradient, [best_x]; step=0.05)
+        local_x = only(refinement.minimizer)
+        zoom_x = range(-1.14, -0.86; length=201)
+        zoom_plot = plot(
+            zoom_x,
+            well.(zoom_x);
+            color=:gray,
+            label=false,
+            xlabel="x",
+            ylabel="Objective",
+            xlims=(first(zoom_x), last(zoom_x)),
+            ylims=(-0.32, -0.174),
+            legend=:top,
+            legend_columns=2,
+        )
+        trial_x = [best_x]
+        for _ in 1:3
+            x = last(trial_x)
+            push!(trial_x, x - 0.05 * only(well_gradient([x])))
+        end
+        plot!(
+            zoom_plot,
+            trial_x[1:2],
+            well.(trial_x[1:2]);
+            color=refine_color,
+            arrow=true,
+            linewidth=3,
+            label=false,
+        )
+        scatter!(
+            zoom_plot,
+            trial_x[2:end],
+            well.(trial_x[2:end]);
+            color=refine_color,
+            markersize=3.5,
+            label="First 3 updates",
+        )
+        scatter!(
+            zoom_plot,
+            [best_x],
+            [scores[best_index]];
+            color=best_color,
+            marker=:diamond,
+            markersize=7,
+            label="Best sample",
+        )
+        scatter!(
+            zoom_plot,
+            [local_x],
+            [refinement.objective];
+            color=refine_color,
+            marker=:star5,
+            markersize=8,
+            label="Refined point",
+        )
+        annotate!(scan_plot, -1.43, 2.55, text("(a)", 11, :black))
+        annotate!(zoom_plot, -1.126, -0.184, text("(b)", 11, :black))
+        p = plot(
+            scan_plot,
+            zoom_plot;
+            layout=(1, 2),
+            size=(1020, 440),
+            left_margin=4Plots.mm,
+            bottom_margin=4Plots.mm,
+        )
+        savefig(p, joinpath(@__DIR__, "week08-grid-search.png"))
+        display(p)
+    end
+end</code></pre>
+<p class="note">النتائج: <a href="#/double-well">مسارا الانحدار</a> و<a href="#/grid-search">اختيار الشبكة مع تكبير التحسين</a>.</p>
+</div></section>
+<section id="plot-fit"><div class="slide">
+<p class="kicker">ملحق · كود الرسم</p><h2>نرسم الملاءمات والبواقي وخسائر البدايات</h2>
+<pre class="scroll-code compact" data-noswipe="" tabindex="0"><code class="language-julia">begin
+    dense_times = range(first(times), last(times); length=401)
+    p = scatter(
+        times,
+        readings;
+        ylabel="Displacement (m)",
+        label="Samples",
+        color=:black,
+        legend=:top,
+        legend_columns=2,
+        ylims=(-1.0, 2.6),
+    )
+    plot!(
+        p,
+        dense_times,
+        model.(dense_times, Ref(guess));
+        label="Initial guess",
+        linestyle=:dash,
+        color=:steelblue,
+    )
+    plot!(
+        p,
+        dense_times,
+        model.(dense_times, Ref(one_fit.minimizer));
+        label="One-start fit",
+        color=:darkorange,
+    )
+    plot!(
+        p,
+        dense_times,
+        model.(dense_times, Ref(best_fit.minimizer));
+        label="Best multistart fit",
+        color=:green,
+    )
+    residuals = plot(; xlabel="Time (s)", ylabel="Residual (m)", legend=false)
+    for (fit, color, marker) in
+        ((one_fit, :darkorange, :circle), (best_fit, :green, :diamond))
+        scatter!(
+            residuals,
+            times,
+            readings - model.(times, Ref(fit.minimizer));
+            color=color,
+            marker=marker,
+            markersize=4,
+        )
+    end
+    comparison = plot(p, residuals; layout=(2, 1), link=:x, size=(820, 650))
+    savefig(comparison, joinpath(@__DIR__, "week08-oscillator-fit.png"))
+    display(comparison)
+
+    # Spread the 16 starts at each frequency horizontally so all are visible.
+    p = plot(;
+        yscale=:log10,
+        xlabel="Starting frequency (rad/s)",
+        ylabel="Final MSE (m²)",
+        xticks=(collect(frequencies), string.(frequencies)),
+        legend=:right,
+        size=(760, 450),
+    )
+    for (j, frequency) in enumerate(frequencies)
+        final_losses = [fits[k].objective for k in j:n:length(fits)]
+        positions = frequency .+ range(-0.18, 0.18; length=length(final_losses))
+        scatter!(
+            p,
+            positions,
+            max.(final_losses, eps(Float64));
+            color=:steelblue,
+            label=j == 1 ? "Grid starts" : false,
+            markersize=3.5,
+        )
+    end
+    scatter!(p, [guess[3]], [one_fit.objective]; label="Single guess", marker=:star5)
+    savefig(p, joinpath(@__DIR__, "week08-multistart.png"))
+    display(p)
+end</code></pre>
+<p class="note">النتائج: <a href="#/residuals">الملاءمة مع البواقي</a> و<a href="#/basins">الخسائر النهائية بحسب تردّد البداية</a>.</p>
+</div></section>
+<section id="plot-optim"><div class="slide">
+<p class="kicker">ملحق · كود الرسم</p><h2>نشغّل مقارنات Optim ونرسمها</h2>
+<pre class="scroll-code compact" data-noswipe="" tabindex="0"><code class="language-julia">if "--no-optim" ∉ ARGS
+    using Optim
+    using Random: seed!
+
+    # With the objective alone, Optim can estimate the derivatives it needs.
+    optim_start = [1.0, 1.0, 0.1]
+    local_result = Optim.optimize(loss, optim_start, Optim.GradientDescent())
+    optim_fits = [Optim.optimize(loss, p, Optim.GradientDescent()) for p in starts]
+    best_optim = optim_fits[argmin(Optim.minimum.(optim_fits))]
+
+    # Annealing can accept uphill proposals and escape a basin. A fixed seed
+    # makes this comparison reproducible in the course environment.
+    seed!(8)
+    short_anneal = Optim.optimize(
+        loss, optim_start, Optim.SimulatedAnnealing(), Optim.Options(; iterations=1000)
+    )
+    seed!(8)
+    long_anneal = Optim.optimize(
+        loss, optim_start, Optim.SimulatedAnnealing(), Optim.Options(; iterations=10000)
+    )
+    # BFGS estimates curvature from gradient changes to refine locally.
+    polished = Optim.optimize(loss, Optim.minimizer(long_anneal), Optim.BFGS())
+    optim_runs = (
+        ("GradientDescent, one start", local_result),
+        ("GradientDescent, best of 64", best_optim),
+        ("Annealing, 1000 iterations", short_anneal),
+        ("Annealing, 10000 iterations", long_anneal),
+        ("BFGS after annealing", polished),
+    )
+    for (label, result) in optim_runs
+        println(
+            label,
+            ": ",
+            round.(Optim.minimizer(result); digits=4),
+            ", MSE = ",
+            round(Optim.minimum(result); sigdigits=5),
+            ", converged = ",
+            Optim.converged(result),
+        )
+    end
+
+    begin
+        p = scatter(
+            times,
+            readings;
+            xlabel="Time (s)",
+            ylabel="Displacement (m)",
+            label="Samples",
+            color=:black,
+            size=(820, 460),
+            xlims=(-0.05, 3.05),
+            ylims=(-1.0, 2.65),
+            legend=:top,
+            legend_columns=2,
+        )
+        for (label, result, style) in (
+            ("Low-frequency grid fit", best_optim, :solid),
+            ("Annealing: 1,000 iterations", short_anneal, :dot),
+            ("Annealing: 10,000 iterations", long_anneal, :dash),
+            ("BFGS after annealing", polished, :solid),
+        )
+            plot!(
+                p,
+                dense_times,
+                model.(dense_times, Ref(Optim.minimizer(result)));
+                label=label,
+                linestyle=style,
+            )
+        end
+        savefig(p, joinpath(@__DIR__, "week08-optim.png"))
+        display(p)
+    end
+end</code></pre>
+<p class="note">النتائج: <a href="#/optim-local">التشغيلات المحلّية</a> و<a href="#/annealing">التلدين والتحسين</a> و<a href="#/alias">رسم التباس التردّدات</a>.</p>
+</div></section>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>
+  Reveal.initialize({
+    width:1280, height:720, margin:0.045, center:false, hash:true, rtl:true,
+    slideNumber:'c/t', transition:'none', backgroundTransition:'none',
+    keyboardCondition:event => !event.target?.closest?.('pre[tabindex]'),
+  });
+</script>
+</body>
+</html>
