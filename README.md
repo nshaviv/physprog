@@ -1,16 +1,20 @@
 # Physics Programming — student materials (77641)
 
 Student materials for the first-year course **77641 Physics Programming
-(Julia + Python)**: the orientation chapter, lecture notes through Chapter 9,
-and assignments through Week 8. The books and assignments are available in
-English, Hebrew, and Arabic.
+(Julia + Python)**: the orientation chapter, lecture notes through revised
+Chapter 8, and assignments through Week 8. The books and assignments are
+available in English, Hebrew, and Arabic. The extended books also include
+Chapter 9.
 
 ## Start here
 
 You can read everything with no software installed.
 
-- **Read the lecture book:** [`classnotes/notes-en/main.pdf`](classnotes/notes-en/main.pdf)
-  (also [עברית](classnotes/notes-he/main.pdf) · [العربية](classnotes/notes-ar/main.pdf)).
+- **Lecture book through revised Chapter 8:** [English](classnotes/notes-en/main-through-ch08.pdf) ·
+  [עברית](classnotes/notes-he/main-through-ch08.pdf) ·
+  [العربية](classnotes/notes-ar/main-through-ch08.pdf).
+- **Extended lecture book through Chapter 9:** [English](classnotes/notes-en/main.pdf) ·
+  [עברית](classnotes/notes-he/main.pdf) · [العربية](classnotes/notes-ar/main.pdf).
 - **Homework and bonus:** `week-N/HW{N}-{lang}.pdf`, `week-N/Bonus{N}-{lang}.pdf`,
   `week-N/Bonus{N}-averaging-{lang}.pdf` (the Week 4 optional extra).
   Homework is submitted on the course **Moodle** page. Weeks 2–5 use complete
@@ -68,7 +72,7 @@ into the same folder. The Chapter 9 lamp example uses two sample files:
 
 | Material | English | Hebrew | Arabic |
 |---|---|---|---|
-| Chapter 8 | [PDF](week-8/Chapter8-en.pdf) | [PDF](week-8/Chapter8-he.pdf) | [PDF](week-8/Chapter8-ar.pdf) |
+| Revised Chapter 8 | [PDF](week-8/Chapter8-en.pdf) | [PDF](week-8/Chapter8-he.pdf) | [PDF](week-8/Chapter8-ar.pdf) |
 | Slides | [Slides](week-8/presentation/lecture.html) | [Slides](week-8/presentation/lecture-he.html) | [Slides](week-8/presentation/lecture-ar.html) |
 | Notebook | [Notebook](week-8/notebooks/lecture_08-en.ipynb) | [Notebook](week-8/notebooks/lecture_08-he.ipynb) | [Notebook](week-8/notebooks/lecture_08-ar.ipynb) |
 | Homework | [PDF](week-8/HW8-en.pdf) | [PDF](week-8/HW8-he.pdf) | [PDF](week-8/HW8-ar.pdf) |
@@ -77,12 +81,15 @@ into the same folder. The Chapter 9 lamp example uses two sample files:
 | Bonus: The Fastest Path Bends | [PDF](week-8/Bonus8-en.pdf) | [PDF](week-8/Bonus8-he.pdf) | [PDF](week-8/Bonus8-ar.pdf) |
 | Bonus starter | [Julia](week-8/bonus08-starter.jl) | [Julia](week-8/bonus08-starter-he.jl) | [Julia](week-8/bonus08-starter-ar.jl) |
 
-The [Julia lecture script](examples/week08-examples.jl) follows the chapter.
-The [1D-first examples](examples/week08-examples-1d.jl)
+The revised chapter is also available in [Russian](week-8/Chapter8-ru.pdf).
+The [revised Julia lecture script](examples/week08-examples-revised.jl) follows
+the new examples, from scalar descent through the oscillator fit. Run it from
+the repository root with `julia --project=. examples/week08-examples-revised.jl`.
+
+The [examples for the slides](examples/week08-examples.jl) and the earlier
+[1D-first examples](examples/week08-examples-1d.jl)
 ([Hebrew](examples/week08-examples-he.jl) · [Arabic](examples/week08-examples-ar.jl))
-start with a [single minimum](assets/figures/week08-descent-1d.png), then try a
-double well before moving to two dimensions. Run the lecture script from
-the repository root with `julia --project=. examples/week08-examples.jl`.
+remain available.
 
 The homework and quiz use CodeRunner. The optional bonus uses Optim and
 asks for one PNG plot in the regular Moodle assignment.
@@ -102,7 +109,8 @@ use the course environment and data from anywhere.
 ## Layout
 
 ```
-classnotes/notes-{en,he,ar}/main.pdf          lecture book
+classnotes/notes-{en,he,ar}/main-through-ch08.pdf   revised lecture book
+classnotes/notes-{en,he,ar}/main.pdf               extended lecture book
 recitations/recitation-{en,he,ar}/main.pdf     recitation book
 further-reading/                               optional self-study companion
 week-0-intro/  week-1/ … week-8/             per-week materials
