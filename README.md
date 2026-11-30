@@ -3,8 +3,7 @@
 Student materials for the first-year course **77641 Physics Programming
 (Julia + Python)**: the orientation chapter, lecture notes through revised
 Chapter 8, and assignments through Week 8. The books and assignments are
-available in English, Hebrew, and Arabic. The extended books also include
-Chapter 9.
+available in English, Hebrew, and Arabic.
 
 ## Start here
 
@@ -13,8 +12,6 @@ You can read everything with no software installed.
 - **Lecture book through revised Chapter 8:** [English](classnotes/notes-en/main-through-ch08.pdf) ·
   [עברית](classnotes/notes-he/main-through-ch08.pdf) ·
   [العربية](classnotes/notes-ar/main-through-ch08.pdf).
-- **Extended lecture book through Chapter 9:** [English](classnotes/notes-en/main.pdf) ·
-  [עברית](classnotes/notes-he/main.pdf) · [العربية](classnotes/notes-ar/main.pdf).
 - **Homework and bonus:** `week-N/HW{N}-{lang}.pdf`, `week-N/Bonus{N}-{lang}.pdf`,
   `week-N/Bonus{N}-averaging-{lang}.pdf` (the Week 4 optional extra).
   Homework is submitted on the course **Moodle** page. Weeks 2–5 use complete
@@ -64,9 +61,7 @@ linear systems, and least squares. HW7 includes a
 [pipeline template](week-7/hw07-pipeline-template.txt).
 For Bonus 7, download the [starter](week-7/bonus07-starter.jl),
 [driver](week-7/bonus07-run.jl), and [plot helper](week-7/bonus07-plot.jl)
-into the same folder. The Chapter 9 lamp example uses two sample files:
-[lamp readings](examples/data/week08-lamp.csv) and
-[background readings](examples/data/week08-background.csv).
+into the same folder.
 
 ### Week 8: Minimization and nonlinear fitting
 
@@ -110,7 +105,6 @@ use the course environment and data from anywhere.
 
 ```
 classnotes/notes-{en,he,ar}/main-through-ch08.pdf   revised lecture book
-classnotes/notes-{en,he,ar}/main.pdf               extended lecture book
 recitations/recitation-{en,he,ar}/main.pdf     recitation book
 further-reading/                               optional self-study companion
 week-0-intro/  week-1/ … week-8/             per-week materials
