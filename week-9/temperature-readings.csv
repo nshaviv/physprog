@@ -1,0 +1,17 @@
+sensor,reference_C,reading_C,flag
+A,10,11.1,ok
+B,10,9.0,ok
+A,10,11.3,ok
+B,10,9.2,ok
+A,20,21.3,ok
+B,20,19.1,ok
+A,20,21.5,ok
+B,20,19.3,ok
+A,30,31.5,ok
+B,30,29.2,ok
+A,30,31.7,ok
+B,30,29.4,ok
+A,20,NA,ok
+B,30,Inf,ok
+A,20,60,unstable
+B,20,21.2,ok

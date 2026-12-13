@@ -1,9 +1,10 @@
 # Physics Programming — student materials (77641)
 
 Student materials for the first-year course **77641 Physics Programming
-(Julia + Python)**: the orientation chapter, lecture notes through revised
-Chapter 8, and assignments through Week 8. The books and assignments are
-available in English, Hebrew, and Arabic.
+(Julia + Python)**: the orientation chapter, the lecture books through
+revised Chapter 8, and the standalone [Week 9 materials](#week-9-tables-joins-and-measurements).
+Lecture notes and assignments through Week 9 are available in English,
+Hebrew, and Arabic.
 
 ## Start here
 
@@ -89,6 +90,25 @@ remain available.
 The homework and quiz use CodeRunner. The optional bonus uses Optim and
 asks for one PNG plot in the regular Moodle assignment.
 
+### Week 9: Tables, joins, and measurements
+
+| Material | English | Hebrew | Arabic |
+|---|---|---|---|
+| Chapter 9 | [PDF](week-9/Chapter9-en.pdf) | [PDF](week-9/Chapter9-he.pdf) | [PDF](week-9/Chapter9-ar.pdf) |
+| Lecture notebook | [Notebook](week-9/notebooks/lecture_09-en.ipynb) | [Notebook](week-9/notebooks/lecture_09-he.ipynb) | [Notebook](week-9/notebooks/lecture_09-ar.ipynb) |
+| Homework: A Gradebook with Two Sources | [PDF](week-9/HW9-en.pdf) | [PDF](week-9/HW9-he.pdf) | [PDF](week-9/HW9-ar.pdf) |
+| Optional bonus: When Two Thermometers Disagree | [PDF](week-9/Bonus9-en.pdf) | [PDF](week-9/Bonus9-he.pdf) | [PDF](week-9/Bonus9-ar.pdf) |
+
+For the homework, keep [`hw09-starter.jl`](week-9/hw09-starter.jl),
+[`grades.csv`](week-9/grades.csv), and [`reserve_service.csv`](week-9/reserve_service.csv)
+in one folder. Copy the starter to `hw09.jl` and complete the three functions,
+beginning with the join. For the optional bonus, use
+[`temperature-readings.csv`](week-9/temperature-readings.csv).
+
+Run the [Julia lecture examples](examples/week09-examples.jl) from the repository
+root with `julia --project=. examples/week09-examples.jl`. Add `--extras` to
+run the additional join and lamp examples.
+
 To run the examples, install Julia and the recorded environment — see
 [STUDENT_SETUP.md](STUDENT_SETUP.md), and [INSTALL.md](INSTALL.md) for common
 installation problems (for example, telling VS Code where Julia is), plus the
@@ -96,8 +116,8 @@ installation problems (for example, telling VS Code where Julia is), plus the
 not installed, use the repository's **Code → Download ZIP** button instead of
 cloning. The notebooks under
 `week-N/notebooks/` are optional interactive companions; each one already carries
-its saved outputs. They read their data from `assets/data/` and their figures from
-`assets/figures/`. You can keep your own scripts outside this folder; see
+its saved outputs. They read their data from `assets/data/` or `examples/data/`
+and their figures from `assets/figures/`. You can keep your own scripts outside this folder; see
 *Working from your own folder* in [STUDENT_SETUP.md](STUDENT_SETUP.md) for how to
 use the course environment and data from anywhere.
 
@@ -107,9 +127,9 @@ use the course environment and data from anywhere.
 classnotes/notes-{en,he,ar}/main-through-ch08.pdf   revised lecture book
 recitations/recitation-{en,he,ar}/main.pdf     recitation book
 further-reading/                               optional self-study companion
-week-0-intro/  week-1/ … week-8/             per-week materials
+week-0-intro/  week-1/ … week-9/             per-week materials
     presentation/        Reveal slides
-    HWn-{lang}.pdf        released homework assignments (Weeks 1–8)
+    HWn-{lang}.pdf        released homework assignments (Weeks 1–9)
     Bonusn-{lang}.pdf     optional bonus assignment
     notebooks/            lecture_nn-{lang}.ipynb, recitation_nn-{lang}.ipynb
 assets/figures/  assets/data/                  figures and CSV data
