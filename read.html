@@ -35,8 +35,9 @@
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script>
 const params = new URLSearchParams(location.search);
-const src = params.get('src') || 'STUDENT_SETUP.md';
-const dir = src.includes('/') ? src.slice(0, src.lastIndexOf('/') + 1) : '';
+const requested = params.get('src') || 'installation/STUDENT_SETUP.md';
+const legacySetup = ['STUDENT_SETUP.md', 'INSTALL.md', 'FAQ.md', 'SETUP_WINDOWS.md', 'SETUP_MACOS.md'];
+let src = legacySetup.includes(requested) ? 'installation/' + requested : requested;
 const doc = document.getElementById('doc');
 
 // Protect fenced code blocks and $…$ / $$…$$ math before Markdown parsing, so
@@ -66,6 +67,7 @@ function restore(html, code, math) {
 }
 
 function rewrite(scope) {
+  const dir = src.includes('/') ? src.slice(0, src.lastIndexOf('/') + 1) : '';
   scope.querySelectorAll('a[href]').forEach(a => {
     const href = a.getAttribute('href');
     if (/^[a-z]+:\/\//i.test(href) || href.startsWith('#') || href.startsWith('/')) return;
@@ -80,7 +82,14 @@ function rewrite(scope) {
   });
 }
 
-fetch(src).then(r => {
+const localMarkdown = /^(?:[\w-]+\/)*[\w-]+\.md$/.test(src);
+(localMarkdown ? fetch(src) : Promise.reject(new Error('Choose a course Markdown file.'))).then(r => {
+  if (r.status === 404 && src.startsWith('further-reading/')) {
+    src = 'books/' + src;
+    return fetch(src);
+  }
+  return r;
+}).then(r => {
   if (!r.ok) throw new Error(r.status + ' ' + r.statusText);
   return r.text();
 }).then(text => {
@@ -89,7 +98,10 @@ fetch(src).then(r => {
   doc.innerHTML = restore(marked.parse(md), code, math);
   rewrite(doc);
 }).catch(err => {
-  doc.innerHTML = '<div class="err">Could not load <code>' + src + '</code> (' + err.message + ').</div>';
+  const notice = document.createElement('p');
+  notice.className = 'err';
+  notice.textContent = `Could not load ${src} (${err.message}).`;
+  doc.replaceChildren(notice);
 });
 </script>
 </body>

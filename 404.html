@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Course material moved · Physics Programming</title>
+  <link rel="stylesheet" href="/physprog/site.css">
+</head>
+<body>
+  <main class="shell error-page">
+    <p class="eyebrow">Physics Programming · 77641</p>
+    <h1>Looking for course material?</h1>
+    <p>Weekly materials are now grouped by week. Find them on the <a href="/physprog/#weeks">course page</a>.</p>
+  </main>
+  <script>
+    const base = new URL("/physprog/", location.origin);
+    if (location.pathname.startsWith(base.pathname)) {
+      const oldPath = decodeURIComponent(location.pathname.slice(base.pathname.length));
+      fetch(new URL("relocated.json", base))
+        .then(response => response.ok ? response.json() : {})
+        .then(paths => {
+          if (!Object.hasOwn(paths, oldPath)) return;
+          const target = new URL(paths[oldPath], base);
+          target.search = location.search;
+          target.hash = location.hash;
+          location.replace(target);
+        })
+        .catch(() => { /* The course index remains available above. */ });
+    }
+  </script>
+</body>
+</html>

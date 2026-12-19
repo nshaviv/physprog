@@ -1,177 +1,220 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Physics Programming (77641) — course materials</title>
-<style>
-  :root{--ink:#132030;--blue:#2879b9;--orange:#f36619;--muted:#52606f;--line:#dce3ed}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:Inter,Avenir,Arial,sans-serif;color:var(--ink);line-height:1.5;background:#f7f9fc}
-  header{background:#fff;border-bottom:1px solid var(--line);padding:2.2rem 1.2rem}
-  main{max-width:900px;margin:0 auto;padding:1.4rem 1.2rem 4rem}
-  h1{margin:0 0 .3rem;font-size:1.7rem}
-  h2{margin:2rem 0 .6rem;font-size:1.15rem}
-  .sub{color:var(--muted);margin:0}
-  .cta{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.1rem}
-  .btn{display:inline-block;padding:.6rem 1rem;border-radius:10px;text-decoration:none;font-weight:600;border:2px solid var(--blue);color:var(--blue)}
-  .btn.primary{background:var(--blue);color:#fff}
-  .btn.ghost{border-color:var(--line);color:var(--ink)}
-  table{border-collapse:collapse;width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-  th,td{padding:.55rem .7rem;border-bottom:1px solid var(--line);text-align:left;font-size:.95rem;vertical-align:top}
-  th{background:#eef4fb;font-size:.85rem;text-transform:uppercase;letter-spacing:.03em}
-  tr:last-child td{border-bottom:none}
-  a{color:var(--blue)}
-  .langs a{margin-right:.5rem}
-  .note{background:#fff7ef;border-left:5px solid var(--orange);border-radius:10px;padding:.7rem .9rem;margin-top:1rem;font-size:.95rem}
-  footer{color:var(--muted);font-size:.85rem;margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1rem}
-  code{background:#eef2f7;padding:.1em .35em;border-radius:5px;font-size:.9em}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lecture notes, Julia notebooks, slides, and assignments for Physics Programming 77641.">
+  <title>Physics Programming · Course 77641</title>
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
-<header>
-  <h1>Physics Programming — 77641</h1>
-  <p class="sub">Julia + Python for first-year physics. English, Hebrew, and Arabic.</p>
-  <div class="cta">
-    <a class="btn primary" href="classnotes/notes-en/main-through-ch08.pdf">Read the lecture book (English)</a>
-    <a class="btn" href="#week-9">Week 9 materials</a>
-    <a class="btn" href="read.html?src=STUDENT_SETUP.md">Set up Julia (optional)</a>
-    <a class="btn ghost" href="read.html?src=INSTALL.md">Installation help</a>
-    <a class="btn ghost" href="read.html?src=FAQ.md">Julia FAQ</a>
-    <a class="btn ghost" href="https://github.com/nshaviv/physprog/archive/refs/heads/main.zip">Download ZIP</a>
-  </div>
-</header>
-<main>
-  <h2>New to programming? Start here</h2>
-  <p>Two step-by-step guides take you from a brand-new computer to submitting the first
-  exercise on Moodle — every click and command included, assuming you have never opened
-  a terminal before.</p>
-  <p class="cta">
-    <a class="btn primary" href="read.html?src=SETUP_WINDOWS.md">Full setup guide — Windows</a>
-    <a class="btn primary" href="read.html?src=SETUP_MACOS.md">Full setup guide — macOS</a>
-  </p>
+  <a class="skip" href="#week-10">Skip to the current week</a>
+  <header class="masthead">
+    <nav class="shell navigation" aria-label="Main navigation">
+      <a class="wordmark" href="./">Physics Programming <span>77641</span></a>
+      <div class="nav-links">
+        <a href="#weeks">Weeks</a>
+        <a href="#books">Books</a>
+        <a href="#setup">Julia setup</a>
+        <a href="https://github.com/nshaviv/physprog">GitHub</a>
+      </div>
+    </nav>
+    <div class="shell hero">
+      <p class="eyebrow">First-year physics · Scientific computing</p>
+      <h1>Physics Programming</h1>
+      <p>Work through physics problems in Julia and Python, from fitting a line to following an orbit. Read the notes, open the slides, or run the examples yourself.</p>
+      <div class="actions">
+        <a class="button primary" href="#week-10">Start with Week 10 <span aria-hidden="true">↓</span></a>
+        <a class="button secondary" href="#books">Browse the books</a>
+      </div>
+    </div>
+  </header>
 
-  <h2>Books</h2>
-  <p class="langs">
-    Lecture book through Chapter 8 (revised):
-    <a href="classnotes/notes-en/main-through-ch08.pdf">English</a>
-    <a href="classnotes/notes-he/main-through-ch08.pdf">עברית</a>
-    <a href="classnotes/notes-ar/main-through-ch08.pdf">العربية</a><br>
-    Chapter 9 — Tables, Joins, and Measurements:
-    <a href="week-9/Chapter9-en.pdf" lang="en">English</a>
-    <a href="week-9/Chapter9-he.pdf" lang="he">עברית</a>
-    <a href="week-9/Chapter9-ar.pdf" lang="ar">العربية</a><br>
-    Recitation book:
-    <a href="recitations/recitation-en/main.pdf">English</a>
-    <a href="recitations/recitation-he/main.pdf">עברית</a>
-    <a href="recitations/recitation-ar/main.pdf">العربية</a>
-  </p>
+  <main class="shell">
+    <section id="week-10" class="spotlight" aria-labelledby="current-week-title">
+      <div class="spotlight-heading">
+        <p class="eyebrow">Current release · Week 10</p>
+        <h2 id="current-week-title">Finding roots and following motion</h2>
+        <p>Follow a spring and a planet from their equations of motion, and use a known orbit to check the numerical solution.</p>
+        <div class="actions">
+          <a class="button teal" href="weeks/week-10/presentation/lecture.html">Open the Reveal.js lecture <span aria-hidden="true">↗</span></a>
+          <a href="examples/week10-examples.jl" download>Download the Julia examples</a>
+        </div>
+      </div>
+      <figure>
+        <img src="assets/figures/week10-orbit.png" alt="Integrated elliptical orbit, with the attracting body at the focus and the nearest and farthest points marked.">
+        <figcaption>One revolution of the modeled orbit, scaled by the reference length.</figcaption>
+      </figure>
+      <dl class="resources current-resources">
+        <div><dt>Chapter notes</dt><dd><a href="weeks/week-10/lecture/Chapter10-en.pdf">English</a> <a href="weeks/week-10/lecture/Chapter10-he.pdf" lang="he">עברית</a></dd></div>
+        <div><dt>Lecture notebooks</dt><dd><a href="https://github.com/nshaviv/physprog/blob/main/weeks/week-10/notebooks/lecture_10-en.ipynb">English</a> <a href="https://github.com/nshaviv/physprog/blob/main/weeks/week-10/notebooks/lecture_10-he.ipynb" lang="he">עברית</a></dd></div>
+        <div><dt>Homework · An orbit from Newton’s law</dt><dd><a href="weeks/week-10/homework/HW10-en.pdf">English</a> <a href="weeks/week-10/homework/HW10-he.pdf" lang="he">עברית</a> <a href="weeks/week-10/homework/hw10-starter.jl" download>Julia starter</a></dd></div>
+        <div><dt>Quiz · Two-dimensional bisection</dt><dd><a href="weeks/week-10/quiz/quiz-week10-en.pdf">English</a> <a href="weeks/week-10/quiz/quiz-week10-he.pdf" lang="he">עברית</a></dd></div>
+        <div><dt>Optional bonus · Earth and the Moon</dt><dd><a href="weeks/week-10/bonus/Bonus10-en.pdf">English</a> <a href="weeks/week-10/bonus/Bonus10-he.pdf" lang="he">עברית</a></dd></div>
+      </dl>
+    </section>
 
-  <h2>Julia reference</h2>
-  <p><a href="reference/julia-cheatsheet.pdf">Four-page Julia cheatsheet (English)</a>:
-  language syntax and semester packages, including <code>do</code> blocks.
-  It includes tools planned for later weeks; follow the weekly chapters for current coverage.</p>
+    <section id="week-11" class="preview" aria-labelledby="preview-title">
+      <div>
+        <p class="eyebrow">Lecture preview · Week 11</p>
+        <h2 id="preview-title">Predicting where Mars appears</h2>
+        <p>Use the interactive orbital clock to see how time translates into position along an ellipse.</p>
+      </div>
+      <a class="button outlined" href="weeks/week-11/presentation/lecture.html">Open the preview <span aria-hidden="true">↗</span></a>
+    </section>
 
-  <h2>Weekly materials</h2>
-  <table>
-    <thead><tr><th>Week</th><th>Slides</th><th>Homework</th><th>Bonus (optional)</th><th>Notebooks (optional)</th></tr></thead>
-    <tbody>
-      <tr>
-        <td>Week 0</td>
-        <td><a href="week-0-intro/presentation/lecture.html">EN</a> · <a href="week-0-intro/presentation/lecture-he.html">HE</a></td>
-        <td>—</td>
-        <td>—</td>
-        <td><a href="https://github.com/nshaviv/physprog/blob/main/week-0-intro/notebooks/lecture_00-en.ipynb">EN</a> · <a href="https://github.com/nshaviv/physprog/blob/main/week-0-intro/notebooks/lecture_00-he.ipynb">HE</a> · <a href="https://github.com/nshaviv/physprog/blob/main/week-0-intro/notebooks/lecture_00-ar.ipynb">AR</a></td>
-      </tr>
-      <tr>
-        <td>Week 1</td>
-        <td><a href="week-1/presentation/lecture.html">EN</a> · <a href="week-1/presentation/lecture-he.html">HE</a></td>
-        <td><a href="week-1/HW1-en.pdf">EN</a> · <a href="week-1/HW1-he.pdf">HE</a> · <a href="week-1/HW1-ar.pdf">AR</a></td>
-        <td><a href="week-1/Bonus1-en.pdf">EN</a> · <a href="week-1/Bonus1-he.pdf">HE</a> · <a href="week-1/Bonus1-ar.pdf">AR</a></td>
-        <td><a href="https://github.com/nshaviv/physprog/blob/main/week-1/notebooks/lecture_01-en.ipynb">lecture</a> · <a href="https://github.com/nshaviv/physprog/blob/main/week-1/notebooks/recitation_01-en.ipynb">recitation</a></td>
-      </tr>
-      <tr>
-        <td>Week 2</td>
-        <td><a href="week-2/presentation/lecture.html">EN</a> · <a href="week-2/presentation/lecture-he.html">HE</a></td>
-        <td><a href="week-2/HW2-en.pdf">EN</a> · <a href="week-2/HW2-he.pdf">HE</a> · <a href="week-2/HW2-ar.pdf">AR</a><br>Submit the complete program in CodeRunner</td>
-        <td><a href="week-2/Bonus2-en.pdf">EN</a> · <a href="week-2/Bonus2-he.pdf">HE</a> · <a href="week-2/Bonus2-ar.pdf">AR</a></td>
-        <td><a href="https://github.com/nshaviv/physprog/blob/main/week-2/notebooks/lecture_02-en.ipynb">lecture</a> · <a href="https://github.com/nshaviv/physprog/blob/main/week-2/notebooks/recitation_02-en.ipynb">recitation</a></td>
-      </tr>
-      <tr>
-        <td>Week 3</td>
-        <td><a href="week-3/presentation/lecture.html">EN</a> · <a href="week-3/presentation/lecture-he.html">HE</a></td>
-        <td><a href="week-3/HW3-en.pdf">EN</a> · <a href="week-3/HW3-he.pdf">HE</a> · <a href="week-3/HW3-ar.pdf">AR</a></td>
-        <td><a href="week-3/Bonus3-en.pdf">EN</a> · <a href="week-3/Bonus3-he.pdf">HE</a> · <a href="week-3/Bonus3-ar.pdf">AR</a></td>
-        <td><a href="https://github.com/nshaviv/physprog/blob/main/week-3/notebooks/lecture_03-en.ipynb">lecture</a> · <a href="https://github.com/nshaviv/physprog/blob/main/week-3/notebooks/recitation_03-en.ipynb">recitation</a></td>
-      </tr>
-      <tr>
-        <td>Week 4</td>
-        <td>—</td>
-        <td><a href="week-4/HW4-en.pdf">EN</a> · <a href="week-4/HW4-he.pdf">HE</a> · <a href="week-4/HW4-ar.pdf">AR</a><br>Polarization through a chain of polarizers; submit the program in CodeRunner</td>
-        <td><a href="week-4/Bonus4-en.pdf">EN</a> · <a href="week-4/Bonus4-he.pdf">HE</a> · <a href="week-4/Bonus4-ar.pdf">AR</a> — 3D rectangle<br><a href="week-4/Bonus4-averaging-en.pdf">EN</a> · <a href="week-4/Bonus4-averaging-he.pdf">HE</a> · <a href="week-4/Bonus4-averaging-ar.pdf">AR</a> — row averages</td>
-        <td>—</td>
-      </tr>
-      <tr>
-        <td>Week 5</td>
-        <td>—</td>
-        <td><a href="week-5/HW5-en.pdf">EN</a> · <a href="week-5/HW5-he.pdf">HE</a> · <a href="week-5/HW5-ar.pdf">AR</a><br>Best launch angle with quadratic drag; submit the program in CodeRunner<br>Quiz: <a href="week-5/quiz/quiz-week05-en.pdf">EN</a> · <a href="week-5/quiz/quiz-week05-he.pdf">HE</a></td>
-        <td><a href="week-5/Bonus5-en.pdf">EN</a> · <a href="week-5/Bonus5-he.pdf">HE</a> · <a href="week-5/Bonus5-ar.pdf">AR</a> — double pendulum, submit the figure</td>
-        <td>—</td>
-      </tr>
-      <tr>
-        <td>Week 6</td>
-        <td>—<br><a href="examples/week06-examples.jl">Julia examples</a></td>
-        <td><a href="week-6/HW6-en.pdf">EN</a> · <a href="week-6/HW6-he.pdf">HE</a> · <a href="week-6/HW6-ar.pdf">AR</a><br>Treasure map: four separate CodeRunner submissions (A–D); submit only the requested function definitions. Round reported distance and angle to four decimal places.</td>
-        <td><a href="week-6/Bonus6-en.pdf">EN</a> · <a href="week-6/Bonus6-he.pdf">HE</a> · <a href="week-6/Bonus6-ar.pdf">AR</a> — single-slit diffraction, with a self-contained phasor/interference preamble<br><a href="examples/week06-bonus-background.jl">Supplied background examples</a>; bonus-only physics is not examined.</td>
-        <td>—</td>
-      </tr>
-      <tr id="week-7">
-        <td>Week 7</td>
-        <td>—<br><a href="examples/week07-examples.jl">Julia examples</a></td>
-        <td><a href="week-7/HW7-en.pdf">EN</a> · <a href="week-7/HW7-he.pdf">HE</a> · <a href="week-7/HW7-ar.pdf">AR</a><br>Matrix polynomials and least squares<br><a href="week-7/hw07-starter.jl">Julia starter</a> · <a href="week-7/hw07-pipeline-template.txt">Pipeline template</a></td>
-        <td><a href="week-7/Bonus7-en.pdf">EN</a> · <a href="week-7/Bonus7-he.pdf">HE</a> · <a href="week-7/Bonus7-ar.pdf">AR</a><br>Spring-chain equilibrium<br><a href="week-7/bonus07-starter.jl">Julia starter</a> · <a href="week-7/bonus07-run.jl">Driver</a> · <a href="week-7/bonus07-plot.jl">Plot helper</a></td>
-        <td>—</td>
-      </tr>
-      <tr id="week-8">
-        <td>Week 8<br>Minimization and nonlinear fitting<br>
-          Revised chapter: <a href="week-8/Chapter8-en.pdf">EN</a> · <a href="week-8/Chapter8-he.pdf">HE</a> · <a href="week-8/Chapter8-ar.pdf">AR</a> · <a href="week-8/Chapter8-ru.pdf" lang="ru">Русский</a></td>
-        <td><a href="week-8/presentation/lecture.html">EN</a> · <a href="week-8/presentation/lecture-he.html">HE</a> · <a href="week-8/presentation/lecture-ar.html">AR</a><br>
-          <a href="examples/week08-examples-revised.jl">Revised Julia lecture script</a><br>
-          <a href="examples/week08-examples.jl">Examples for the slides</a><br>
-          1D-first examples: <a href="examples/week08-examples-1d.jl">EN</a> · <a href="examples/week08-examples-he.jl">HE</a> · <a href="examples/week08-examples-ar.jl">AR</a></td>
-        <td><a href="week-8/HW8-en.pdf">EN</a> · <a href="week-8/HW8-he.pdf">HE</a> · <a href="week-8/HW8-ar.pdf">AR</a><br>
-          Descent solver, two CodeRunner questions<br>
-          Starter: <a href="week-8/hw08-starter.jl">EN</a> · <a href="week-8/hw08-starter-he.jl">HE</a> · <a href="week-8/hw08-starter-ar.jl">AR</a><br>
-          Quiz: <a href="week-8/quiz/quiz-week08-en.pdf">EN</a> · <a href="week-8/quiz/quiz-week08-he.pdf">HE</a> · <a href="week-8/quiz/quiz-week08-ar.pdf">AR</a></td>
-        <td><a href="week-8/Bonus8-en.pdf">EN</a> · <a href="week-8/Bonus8-he.pdf">HE</a> · <a href="week-8/Bonus8-ar.pdf">AR</a><br>
-          The Fastest Path Bends. Submit one PNG in Moodle.<br>
-          Starter: <a href="week-8/bonus08-starter.jl">EN</a> · <a href="week-8/bonus08-starter-he.jl">HE</a> · <a href="week-8/bonus08-starter-ar.jl">AR</a></td>
-        <td><a href="https://github.com/nshaviv/physprog/blob/main/week-8/notebooks/lecture_08-en.ipynb">EN</a> · <a href="https://github.com/nshaviv/physprog/blob/main/week-8/notebooks/lecture_08-he.ipynb">HE</a> · <a href="https://github.com/nshaviv/physprog/blob/main/week-8/notebooks/lecture_08-ar.ipynb">AR</a></td>
-      </tr>
-      <tr id="week-9">
-        <td>Week 9<br>Tables, joins, and measurements<br>
-          Chapter: <a href="week-9/Chapter9-en.pdf" lang="en">EN</a> · <a href="week-9/Chapter9-he.pdf" lang="he">HE</a> · <a href="week-9/Chapter9-ar.pdf" lang="ar">AR</a></td>
-        <td><a href="examples/week09-examples.jl">Julia examples</a><br>
-          <a href="examples/data/penguins.csv">Penguin data</a> · <a href="examples/data/week08-lamp.csv">Lamp readings</a> · <a href="examples/data/week08-background.csv">Lamp backgrounds</a></td>
-        <td><a href="week-9/HW9-en.pdf" lang="en">EN</a> · <a href="week-9/HW9-he.pdf" lang="he">HE</a> · <a href="week-9/HW9-ar.pdf" lang="ar">AR</a><br>
-          Keep the <a href="week-9/hw09-starter.jl">Julia starter</a>, <a href="week-9/grades.csv">gradebook CSV</a>, and <a href="week-9/reserve_service.csv">reserve-service CSV</a> in one folder.</td>
-        <td><a href="week-9/Bonus9-en.pdf" lang="en">EN</a> · <a href="week-9/Bonus9-he.pdf" lang="he">HE</a> · <a href="week-9/Bonus9-ar.pdf" lang="ar">AR</a><br>
-          Calibrate two thermometers using the <a href="week-9/temperature-readings.csv">temperature readings CSV</a>.</td>
-        <td><a href="https://github.com/nshaviv/physprog/blob/main/week-9/notebooks/lecture_09-en.ipynb" lang="en">EN</a> · <a href="https://github.com/nshaviv/physprog/blob/main/week-9/notebooks/lecture_09-he.ipynb" lang="he">HE</a> · <a href="https://github.com/nshaviv/physprog/blob/main/week-9/notebooks/lecture_09-ar.ipynb" lang="ar">AR</a></td>
-      </tr>
-    </tbody>
-  </table>
+    <section id="weeks" class="section" aria-labelledby="weeks-title">
+      <p class="eyebrow">Course archive</p>
+      <h2 id="weeks-title">Earlier weeks</h2>
+      <p class="section-intro">Open a week to find its slides, notebooks, and assignments. Submit assignments on Moodle using the instructions on the handouts.</p>
+      <div class="week-list">
+        <details id="week-9">
+          <summary><span>09</span><strong>Tables, joins, and measurements</strong></summary>
+          <dl class="resources">
+            <div><dt>Chapter notes</dt><dd><a href="weeks/week-9/lecture/Chapter9-en.pdf">English</a> <a href="weeks/week-9/lecture/Chapter9-he.pdf" lang="he">עברית</a> <a href="weeks/week-9/lecture/Chapter9-ar.pdf" lang="ar">العربية</a></dd></div>
+            <div><dt>Lecture notebooks</dt><dd><a href="https://github.com/nshaviv/physprog/blob/main/weeks/week-9/notebooks/lecture_09-en.ipynb">English</a> <a href="https://github.com/nshaviv/physprog/blob/main/weeks/week-9/notebooks/lecture_09-he.ipynb" lang="he">עברית</a> <a href="https://github.com/nshaviv/physprog/blob/main/weeks/week-9/notebooks/lecture_09-ar.ipynb" lang="ar">العربية</a></dd></div>
+            <div><dt>Julia examples and data</dt><dd><a href="examples/week09-examples.jl">Examples</a> <a href="examples/week09-joins-examples.jl">Joins</a> <a href="examples/data/penguins.csv">Penguins</a> <a href="examples/data/week08-lamp.csv">Lamp readings</a> <a href="examples/data/week08-background.csv">Lamp backgrounds</a></dd></div>
+            <div><dt>Homework · Gradebook</dt><dd><a href="weeks/week-9/homework/HW9-en.pdf">English</a> <a href="weeks/week-9/homework/HW9-he.pdf" lang="he">עברית</a> <a href="weeks/week-9/homework/HW9-ar.pdf" lang="ar">العربية</a> <a href="weeks/week-9/homework/hw09-starter.jl">Starter</a> <a href="weeks/week-9/homework/grades.csv">Gradebook CSV</a> <a href="weeks/week-9/homework/reserve_service.csv">Reserve-service CSV</a></dd></div>
+            <div><dt>Optional bonus · Two thermometers</dt><dd><a href="weeks/week-9/bonus/Bonus9-en.pdf">English</a> <a href="weeks/week-9/bonus/Bonus9-he.pdf" lang="he">עברית</a> <a href="weeks/week-9/bonus/Bonus9-ar.pdf" lang="ar">العربية</a> <a href="weeks/week-9/bonus/temperature-readings.csv">Temperature readings</a></dd></div>
+          </dl>
+        </details>
+        <details id="week-8">
+          <summary><span>08</span><strong>Minimization and nonlinear fitting</strong></summary>
+          <dl class="resources">
+            <div><dt>Revised chapter</dt><dd><a href="weeks/week-8/lecture/Chapter8-en.pdf">English</a> <a href="weeks/week-8/lecture/Chapter8-he.pdf" lang="he">עברית</a> <a href="weeks/week-8/lecture/Chapter8-ar.pdf" lang="ar">العربية</a> <a href="weeks/week-8/lecture/Chapter8-ru.pdf" lang="ru">Русский</a></dd></div>
+            <div><dt>Slides</dt><dd><a href="weeks/week-8/presentation/lecture.html">English</a> <a href="weeks/week-8/presentation/lecture-he.html" lang="he">עברית</a> <a href="weeks/week-8/presentation/lecture-ar.html" lang="ar">العربية</a></dd></div>
+            <div><dt>Lecture notebooks</dt><dd><a href="https://github.com/nshaviv/physprog/blob/main/weeks/week-8/notebooks/lecture_08-en.ipynb">English</a> <a href="https://github.com/nshaviv/physprog/blob/main/weeks/week-8/notebooks/lecture_08-he.ipynb" lang="he">עברית</a> <a href="https://github.com/nshaviv/physprog/blob/main/weeks/week-8/notebooks/lecture_08-ar.ipynb" lang="ar">العربية</a></dd></div>
+            <div><dt>Julia examples</dt><dd><a href="examples/week08-examples-revised.jl">Revised lecture</a> <a href="examples/week08-examples.jl">Slide examples</a> <a href="examples/week08-examples-1d.jl">1D-first (EN)</a> <a href="examples/week08-examples-he.jl">1D-first (HE)</a> <a href="examples/week08-examples-ar.jl">1D-first (AR)</a></dd></div>
+            <div><dt>Homework · Descent solver</dt><dd><a href="weeks/week-8/homework/HW8-en.pdf">English</a> <a href="weeks/week-8/homework/HW8-he.pdf" lang="he">עברית</a> <a href="weeks/week-8/homework/HW8-ar.pdf" lang="ar">العربية</a> <a href="weeks/week-8/homework/hw08-starter.jl">Starter (EN)</a> <a href="weeks/week-8/homework/hw08-starter-he.jl">Starter (HE)</a> <a href="weeks/week-8/homework/hw08-starter-ar.jl">Starter (AR)</a></dd></div>
+            <div><dt>Quiz</dt><dd><a href="weeks/week-8/quiz/quiz-week08-en.pdf">English</a> <a href="weeks/week-8/quiz/quiz-week08-he.pdf" lang="he">עברית</a> <a href="weeks/week-8/quiz/quiz-week08-ar.pdf" lang="ar">العربية</a></dd></div>
+            <div><dt>Optional bonus · The fastest path bends</dt><dd><a href="weeks/week-8/bonus/Bonus8-en.pdf">English</a> <a href="weeks/week-8/bonus/Bonus8-he.pdf" lang="he">עברית</a> <a href="weeks/week-8/bonus/Bonus8-ar.pdf" lang="ar">العربية</a> <a href="weeks/week-8/bonus/bonus08-starter.jl">Starter (EN)</a> <a href="weeks/week-8/bonus/bonus08-starter-he.jl">Starter (HE)</a> <a href="weeks/week-8/bonus/bonus08-starter-ar.jl">Starter (AR)</a></dd></div>
+          </dl>
+        </details>
+        <details id="week-7">
+          <summary><span>07</span><strong>Linear systems and least squares</strong></summary>
+          <dl class="resources">
+            <div><dt>Lecture</dt><dd><a href="#books">Chapter 7 in the lecture books</a> <a href="examples/week07-examples.jl">Julia examples</a></dd></div>
+            <div><dt>Homework · Matrix polynomials</dt><dd><a href="weeks/week-7/homework/HW7-en.pdf">English</a> <a href="weeks/week-7/homework/HW7-he.pdf" lang="he">עברית</a> <a href="weeks/week-7/homework/HW7-ar.pdf" lang="ar">العربية</a> <a href="weeks/week-7/homework/hw07-starter.jl">Starter</a> <a href="weeks/week-7/homework/hw07-pipeline-template.txt">Pipeline template</a></dd></div>
+            <div><dt>Optional bonus · Spring chain</dt><dd><a href="weeks/week-7/bonus/Bonus7-en.pdf">English</a> <a href="weeks/week-7/bonus/Bonus7-he.pdf" lang="he">עברית</a> <a href="weeks/week-7/bonus/Bonus7-ar.pdf" lang="ar">العربية</a> <a href="weeks/week-7/bonus/bonus07-starter.jl">Starter</a> <a href="weeks/week-7/bonus/bonus07-run.jl">Driver</a> <a href="weeks/week-7/bonus/bonus07-plot.jl">Plot helper</a></dd></div>
+          </dl>
+        </details>
+        <details id="week-6">
+          <summary><span>06</span><strong>Functions as arguments and dispatch</strong></summary>
+          <dl class="resources">
+            <div><dt>Lecture</dt><dd><a href="#books">Chapter 6 in the lecture books</a> <a href="examples/week06-examples.jl">Julia examples</a></dd></div>
+            <div><dt>Homework · Treasure map</dt><dd><a href="weeks/week-6/homework/HW6-en.pdf">English</a> <a href="weeks/week-6/homework/HW6-he.pdf" lang="he">עברית</a> <a href="weeks/week-6/homework/HW6-ar.pdf" lang="ar">العربية</a></dd></div>
+            <div><dt>Optional bonus · Single-slit diffraction</dt><dd><a href="weeks/week-6/bonus/Bonus6-en.pdf">English</a> <a href="weeks/week-6/bonus/Bonus6-he.pdf" lang="he">עברית</a> <a href="weeks/week-6/bonus/Bonus6-ar.pdf" lang="ar">العربية</a> <a href="examples/week06-bonus-background.jl">Background examples</a></dd></div>
+          </dl>
+        </details>
+        <details id="week-5">
+          <summary><span>05</span><strong>Writing functions</strong></summary>
+          <dl class="resources">
+            <div><dt>Homework · Best launch angle with drag</dt><dd><a href="weeks/week-5/homework/HW5-en.pdf">English</a> <a href="weeks/week-5/homework/HW5-he.pdf" lang="he">עברית</a> <a href="weeks/week-5/homework/HW5-ar.pdf" lang="ar">العربية</a></dd></div>
+            <div><dt>Quiz</dt><dd><a href="weeks/week-5/quiz/quiz-week05-en.pdf">English</a> <a href="weeks/week-5/quiz/quiz-week05-he.pdf" lang="he">עברית</a></dd></div>
+            <div><dt>Optional bonus · Double pendulum</dt><dd><a href="weeks/week-5/bonus/Bonus5-en.pdf">English</a> <a href="weeks/week-5/bonus/Bonus5-he.pdf" lang="he">עברית</a> <a href="weeks/week-5/bonus/Bonus5-ar.pdf" lang="ar">العربية</a></dd></div>
+          </dl>
+        </details>
+        <details id="week-4">
+          <summary><span>04</span><strong>Matrices and rotations</strong></summary>
+          <dl class="resources">
+            <div><dt>Homework · Polarizers</dt><dd><a href="weeks/week-4/homework/HW4-en.pdf">English</a> <a href="weeks/week-4/homework/HW4-he.pdf" lang="he">עברית</a> <a href="weeks/week-4/homework/HW4-ar.pdf" lang="ar">العربية</a></dd></div>
+            <div><dt>Optional bonus · Rectangle in 3D</dt><dd><a href="weeks/week-4/bonus/Bonus4-en.pdf">English</a> <a href="weeks/week-4/bonus/Bonus4-he.pdf" lang="he">עברית</a> <a href="weeks/week-4/bonus/Bonus4-ar.pdf" lang="ar">العربية</a></dd></div>
+            <div><dt>Optional extra · Row averages</dt><dd><a href="weeks/week-4/bonus/Bonus4-averaging-en.pdf">English</a> <a href="weeks/week-4/bonus/Bonus4-averaging-he.pdf" lang="he">עברית</a> <a href="weeks/week-4/bonus/Bonus4-averaging-ar.pdf" lang="ar">العربية</a></dd></div>
+          </dl>
+        </details>
+        <details id="week-3">
+          <summary><span>03</span><strong>Loops, vectors, and Euler’s method</strong></summary>
+          <dl class="resources">
+            <div><dt>Slides</dt><dd><a href="weeks/week-3/presentation/lecture.html">English</a> <a href="weeks/week-3/presentation/lecture-he.html" lang="he">עברית</a></dd></div>
+            <div><dt>Notebooks</dt><dd><a href="https://github.com/nshaviv/physprog/blob/main/weeks/week-3/notebooks/lecture_03-en.ipynb">Lecture</a> <a href="https://github.com/nshaviv/physprog/blob/main/weeks/week-3/notebooks/recitation_03-en.ipynb">Recitation</a></dd></div>
+            <div><dt>Homework</dt><dd><a href="weeks/week-3/homework/HW3-en.pdf">English</a> <a href="weeks/week-3/homework/HW3-he.pdf" lang="he">עברית</a> <a href="weeks/week-3/homework/HW3-ar.pdf" lang="ar">العربية</a></dd></div>
+            <div><dt>Optional bonus</dt><dd><a href="weeks/week-3/bonus/Bonus3-en.pdf">English</a> <a href="weeks/week-3/bonus/Bonus3-he.pdf" lang="he">עברית</a> <a href="weeks/week-3/bonus/Bonus3-ar.pdf" lang="ar">العربية</a></dd></div>
+          </dl>
+        </details>
+        <details id="week-2">
+          <summary><span>02</span><strong>Scalars and conditionals</strong></summary>
+          <dl class="resources">
+            <div><dt>Slides</dt><dd><a href="weeks/week-2/presentation/lecture.html">English</a> <a href="weeks/week-2/presentation/lecture-he.html" lang="he">עברית</a></dd></div>
+            <div><dt>Notebooks</dt><dd><a href="https://github.com/nshaviv/physprog/blob/main/weeks/week-2/notebooks/lecture_02-en.ipynb">Lecture</a> <a href="https://github.com/nshaviv/physprog/blob/main/weeks/week-2/notebooks/recitation_02-en.ipynb">Recitation</a></dd></div>
+            <div><dt>Homework</dt><dd><a href="weeks/week-2/homework/HW2-en.pdf">English</a> <a href="weeks/week-2/homework/HW2-he.pdf" lang="he">עברית</a> <a href="weeks/week-2/homework/HW2-ar.pdf" lang="ar">العربية</a></dd></div>
+            <div><dt>Optional bonus</dt><dd><a href="weeks/week-2/bonus/Bonus2-en.pdf">English</a> <a href="weeks/week-2/bonus/Bonus2-he.pdf" lang="he">עברית</a> <a href="weeks/week-2/bonus/Bonus2-ar.pdf" lang="ar">العربية</a></dd></div>
+          </dl>
+        </details>
+        <details id="week-1">
+          <summary><span>01</span><strong>Measurements and an Ohm-law fit</strong></summary>
+          <dl class="resources">
+            <div><dt>Slides</dt><dd><a href="weeks/week-1/presentation/lecture.html">English</a> <a href="weeks/week-1/presentation/lecture-he.html" lang="he">עברית</a></dd></div>
+            <div><dt>Notebooks</dt><dd><a href="https://github.com/nshaviv/physprog/blob/main/weeks/week-1/notebooks/lecture_01-en.ipynb">Lecture</a> <a href="https://github.com/nshaviv/physprog/blob/main/weeks/week-1/notebooks/recitation_01-en.ipynb">Recitation</a></dd></div>
+            <div><dt>Homework</dt><dd><a href="weeks/week-1/homework/HW1-en.pdf">English</a> <a href="weeks/week-1/homework/HW1-he.pdf" lang="he">עברית</a> <a href="weeks/week-1/homework/HW1-ar.pdf" lang="ar">العربية</a></dd></div>
+            <div><dt>Optional bonus</dt><dd><a href="weeks/week-1/bonus/Bonus1-en.pdf">English</a> <a href="weeks/week-1/bonus/Bonus1-he.pdf" lang="he">עברית</a> <a href="weeks/week-1/bonus/Bonus1-ar.pdf" lang="ar">العربية</a></dd></div>
+          </dl>
+        </details>
+        <details id="week-0">
+          <summary><span>00</span><strong>Course orientation</strong></summary>
+          <dl class="resources">
+            <div><dt>Slides</dt><dd><a href="weeks/week-0-intro/presentation/lecture.html">English</a> <a href="weeks/week-0-intro/presentation/lecture-he.html" lang="he">עברית</a></dd></div>
+            <div><dt>Lecture notebooks</dt><dd><a href="https://github.com/nshaviv/physprog/blob/main/weeks/week-0-intro/notebooks/lecture_00-en.ipynb">English</a> <a href="https://github.com/nshaviv/physprog/blob/main/weeks/week-0-intro/notebooks/lecture_00-he.ipynb" lang="he">עברית</a> <a href="https://github.com/nshaviv/physprog/blob/main/weeks/week-0-intro/notebooks/lecture_00-ar.ipynb" lang="ar">العربية</a></dd></div>
+          </dl>
+        </details>
+      </div>
+    </section>
 
-  <div class="note">
-    <strong>How to work each week.</strong> Read the chapter before class, then do the homework and submit it on the course <strong>Moodle</strong> page. Check the assignment sheet for what belongs in each answer box. Reading needs no software; use the notebooks or Julia to run the examples yourself.
-  </div>
+    <section id="books" class="section" aria-labelledby="books-title">
+      <p class="eyebrow">Reading and reference</p>
+      <h2 id="books-title">Course books</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Lecture notes</h3>
+          <p>English and Hebrew through Chapter 10. The Arabic book goes through revised Chapter 8; Chapter 9 is available separately.</p>
+          <a href="books/classnotes/notes-en/main-through-ch10.pdf">English</a> · <a href="books/classnotes/notes-he/main-through-ch10.pdf" lang="he">עברית</a> · <a href="books/classnotes/notes-ar/main-through-ch08.pdf" lang="ar">العربية</a> · <a href="weeks/week-9/lecture/Chapter9-ar.pdf" lang="ar">الفصل ٩</a>
+        </article>
+        <article class="card">
+          <h3>Recitation notes</h3>
+          <p>Worked examples and guided practice through Week 5.</p>
+          <a href="books/recitations/recitation-en/main.pdf">English</a> · <a href="books/recitations/recitation-he/main.pdf" lang="he">עברית</a> · <a href="books/recitations/recitation-ar/main.pdf" lang="ar">العربية</a>
+        </article>
+        <article class="card">
+          <h3>Julia reference</h3>
+          <p>A six-page English reference for syntax, arrays, plotting, and scientific computing.</p>
+          <a href="books/reference/julia-cheatsheet.pdf">Open the Julia cheatsheet</a>
+        </article>
+      </div>
+    </section>
 
-  <h2>Optional self-study</h2>
-  <p>Three extra chapters — Lissajous curves, total internal reflection, and random walks and diffusion — in the <a href="read.html?src=further-reading/README.md">further-reading companion</a> (English and Hebrew). Not examined, not a prerequisite.</p>
-
-  <footer>
-    Student repository: <a href="https://github.com/nshaviv/physprog">github.com/nshaviv/physprog</a>. Full setup details in <a href="read.html?src=STUDENT_SETUP.md">STUDENT_SETUP.md</a>.
+    <section id="setup" class="section setup" aria-labelledby="setup-title">
+      <div>
+        <p class="eyebrow">Get set up</p>
+        <h2 id="setup-title">Run the examples on your computer</h2>
+        <p>You can read the notes and view the slides in your browser. To run the code, follow your system’s guide to install Julia and open the course environment.</p>
+        <div class="actions">
+          <a class="button outlined" href="read.html?src=installation/SETUP_WINDOWS.md">Windows setup</a>
+          <a class="button outlined" href="read.html?src=installation/SETUP_MACOS.md">macOS setup</a>
+        </div>
+        <p class="plain-links"><a href="read.html?src=installation/STUDENT_SETUP.md">Course environment</a> · <a href="read.html?src=installation/INSTALL.md">Installation help</a> · <a href="read.html?src=installation/FAQ.md">Julia FAQ</a></p>
+      </div>
+      <article class="card">
+        <h3>Optional reading</h3>
+        <p>Explore Lissajous curves, total internal reflection, or random walks and diffusion.</p>
+        <a href="read.html?src=books/further-reading/README.md">Further reading</a>
+      </article>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="shell">
+      <p>Physics Programming · Course 77641</p>
+      <div class="nav-links">
+        <a href="https://github.com/nshaviv/physprog">Student repository</a>
+        <a href="https://github.com/nshaviv/physprog/archive/refs/heads/main.zip">Download all materials</a>
+      </div>
+    </div>
   </footer>
-</main>
+  <script>
+    function openLinkedWeek() {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target instanceof HTMLDetailsElement) target.open = true;
+    }
+    openLinkedWeek();
+    addEventListener("hashchange", openLinkedWeek);
+  </script>
 </body>
 </html>

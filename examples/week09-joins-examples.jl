@@ -1,6 +1,6 @@
 # DataFrames follow-up — Keyed joins and one scientific-data example.
 # From the repository root:
-#   julia --project=course_material course_material/examples/week09-joins-examples.jl
+#   julia --project=. examples/week09-joins-examples.jl
 # Run on its own, or use --extras with week09-examples.jl.
 using DataFrames
 

@@ -1,6 +1,6 @@
 # Week 9 — Dictionaries, DataFrames, and CSV files
 # From the repository root:
-#   julia --project=course_material course_material/examples/week09-examples.jl
+#   julia --project=. examples/week09-examples.jl
 # Add --extras after the filename to run all the optional examples too.
 # The script prints results explicitly. In the REPL, a final expression
 # can also be displayed automatically.
