@@ -15,8 +15,8 @@ Python course.
 | Optional bonus: Earth and the Moon | [PDF](weeks/week-10/bonus/Bonus10-en.pdf) | [PDF](weeks/week-10/bonus/Bonus10-he.pdf) | [PDF](weeks/week-10/bonus/Bonus10-ar.pdf) |
 
 Open the Week 10 Reveal.js lecture on the [course website](https://nshaviv.github.io/physprog/#week-10)
-or download the standalone HTML in [English](weeks/week-10/presentation/lecture.html)
-or [Arabic](weeks/week-10/presentation/lecture-ar.html). Use the
+or download the standalone HTML in [English](weeks/week-10/presentation/lecture.html),
+[Hebrew](weeks/week-10/presentation/lecture-he.html), or [Arabic](weeks/week-10/presentation/lecture-ar.html). Use the
 [homework starter](weeks/week-10/homework/hw10-starter.jl) for the assignment.
 The [Chapter 11 talk](weeks/week-11/presentation/lecture.html) is a lecture preview.
 
