@@ -6,25 +6,24 @@ Python course.
 
 ## Week 10: Finding roots and following motion
 
-| Material | English | Hebrew |
-|---|---|---|
-| Chapter notes | [PDF](weeks/week-10/lecture/Chapter10-en.pdf) | [PDF](weeks/week-10/lecture/Chapter10-he.pdf) |
-| Lecture notebook | [Notebook](weeks/week-10/notebooks/lecture_10-en.ipynb) | [Notebook](weeks/week-10/notebooks/lecture_10-he.ipynb) |
-| Homework: An Orbit from Newton’s Law | [PDF](weeks/week-10/homework/HW10-en.pdf) | [PDF](weeks/week-10/homework/HW10-he.pdf) |
-| Quiz: Two-Dimensional Bisection | [PDF](weeks/week-10/quiz/quiz-week10-en.pdf) | [PDF](weeks/week-10/quiz/quiz-week10-he.pdf) |
-| Optional bonus: Earth and the Moon | [PDF](weeks/week-10/bonus/Bonus10-en.pdf) | [PDF](weeks/week-10/bonus/Bonus10-he.pdf) |
+| Material | English | Hebrew | Arabic |
+|---|---|---|---|
+| Chapter notes | [PDF](weeks/week-10/lecture/Chapter10-en.pdf) | [PDF](weeks/week-10/lecture/Chapter10-he.pdf) | [PDF](weeks/week-10/lecture/Chapter10-ar.pdf) |
+| Lecture notebook | [Notebook](weeks/week-10/notebooks/lecture_10-en.ipynb) | [Notebook](weeks/week-10/notebooks/lecture_10-he.ipynb) | [Notebook](weeks/week-10/notebooks/lecture_10-ar.ipynb) |
+| Homework: An Orbit from Newton’s Law | [PDF](weeks/week-10/homework/HW10-en.pdf) | [PDF](weeks/week-10/homework/HW10-he.pdf) | [PDF](weeks/week-10/homework/HW10-ar.pdf) |
+| Quiz: Two-Dimensional Bisection | [PDF](weeks/week-10/quiz/quiz-week10-en.pdf) | [PDF](weeks/week-10/quiz/quiz-week10-he.pdf) | [PDF](weeks/week-10/quiz/quiz-week10-ar.pdf) |
+| Optional bonus: Earth and the Moon | [PDF](weeks/week-10/bonus/Bonus10-en.pdf) | [PDF](weeks/week-10/bonus/Bonus10-he.pdf) | [PDF](weeks/week-10/bonus/Bonus10-ar.pdf) |
 
 Open the Week 10 Reveal.js lecture on the [course website](https://nshaviv.github.io/physprog/#week-10)
-or download the [standalone HTML](weeks/week-10/presentation/lecture.html). Use the
+or download the standalone HTML in [English](weeks/week-10/presentation/lecture.html)
+or [Arabic](weeks/week-10/presentation/lecture-ar.html). Use the
 [homework starter](weeks/week-10/homework/hw10-starter.jl) for the assignment.
 The [Chapter 11 talk](weeks/week-11/presentation/lecture.html) is a lecture preview.
 
 ## Books and setup
 
 - **Lecture books through Chapter 10:** [English](books/classnotes/notes-en/main-through-ch10.pdf) ·
-  [עברית](books/classnotes/notes-he/main-through-ch10.pdf).
-- **Arabic:** [revised book through Chapter 8](books/classnotes/notes-ar/main-through-ch08.pdf) ·
-  [Chapter 9](weeks/week-9/lecture/Chapter9-ar.pdf).
+  [עברית](books/classnotes/notes-he/main-through-ch10.pdf) · [العربية](books/classnotes/notes-ar/main-through-ch10.pdf).
 - **Recitation notes through Week 5:** [English](books/recitations/recitation-en/main.pdf) ·
   [עברית](books/recitations/recitation-he/main.pdf) · [العربية](books/recitations/recitation-ar/main.pdf).
 - **Reference:** [six-page Julia cheatsheet](books/reference/julia-cheatsheet.pdf).

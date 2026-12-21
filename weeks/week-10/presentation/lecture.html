@@ -155,39 +155,50 @@ body { margin: 0; background: var(--paper); }
   background: var(--soft);
   font-size: 23px;
 }
-.reveal .bracket-stage { padding: 23px 23px 17px; }
-.reveal .bracket-stage figcaption { margin: 0 0 26px; }
-.reveal .bracket-scale {
-  position: relative;
-  height: 26px;
-  margin: 0 26px;
-  border-radius: 5px;
-  background: #d9e5df;
-}
-.reveal .bracket-fill {
-  position: absolute;
-  left: 0;
+.reveal .bracket-stage, .reveal .gravity-grid { align-items: center; }
+.reveal .bracket-stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); }
+.reveal .bracket-plot {
+  display: block;
+  box-sizing: border-box;
   width: 100%;
-  height: 100%;
-  border-radius: 5px;
-  background: var(--teal);
-  transition: left .48s ease, width .48s ease;
+  max-height: 417px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
 }
-.reveal .bracket-stage:has(.round-first.visible) .bracket-fill { width: 50%; }
-.reveal .bracket-stage:has(.round-second.visible) .bracket-fill { left: 25%; width: 25%; }
-.reveal .bracket-stage:has(.round-third.visible) .bracket-fill { left: 37.5%; width: 12.5%; }
-.reveal .ticks {
+.reveal .bracket-data { padding: 10px 13px 14px; }
+.reveal .bracket-data table { font-size: 19px; }
+.reveal .bracket-data th, .reveal .bracket-data td { padding: 9px 5px; }
+.reveal .bracket-data td { white-space: nowrap; }
+.reveal .bracket-data .note { font-size: 19px; }
+.bracket-plot path { fill: none; }
+.bracket-plot .plot-grid { stroke: #dfe7e1; }
+.bracket-plot .plot-axis { stroke: #51666e; stroke-width: 1.5; }
+.bracket-plot .root-guide { stroke: #526974; stroke-width: 1.5; stroke-dasharray: 4 5; }
+.bracket-plot .parabola { stroke: #416b8b; stroke-width: 3.5; }
+.bracket-plot .root-marker { fill: #fff; stroke: var(--ink); stroke-width: 2.5; }
+.bracket-plot .plot-text, .bracket-plot .bracket-row text { fill: var(--ink); font-size: 17px; }
+.bracket-plot .variable { font-family: Georgia, serif; font-size: 22px; font-style: italic; }
+.bracket-plot .bracket-row path { stroke: var(--teal); stroke-width: 3; }
+.bracket-plot .bracket-row circle { fill: var(--teal); stroke: #fff; stroke-width: 1.5; }
+.reveal .fraction {
+  display: inline-grid;
+  text-align: center;
+  vertical-align: middle;
+}
+.reveal .fraction span:first-child { border-bottom: 1px solid currentColor; }
+.reveal .euler-art img { max-height: 363px; }
+.reveal .gravity-grid {
   display: grid;
-  grid-template-columns: repeat(8,1fr) 0;
-  margin: 7px 26px 13px;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
 }
-.reveal .ticks span { justify-self: start; transform: translateX(-50%); font-size: 20px; }
+.reveal .gravity-grid .card { padding: 16px 20px; }
 .reveal .slide-number { background: var(--navy); color: white; }
 .reveal .controls, .reveal .progress { color: #147669; }
 .reveal .controls { right: 11px; bottom: 14px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal .slides section .fragment, .reveal .slide-background, .reveal .bracket-fill {
+  .reveal .slides section .fragment, .reveal .slide-background {
     transition-duration: 0s;
   }
 }
@@ -249,36 +260,76 @@ THE SOFTWARE. -->
       <p class="kicker">01 · Find a zero · §10.1</p>
       <h2>Which half still contains the root?</h2>
       <p>For <i>f</i>(<i>x</i>) = <i>x</i><sup>2</sup> − 2, we have <i>f</i>(1) = −1 and <i>f</i>(2) = 2. Continuity gives us a crossing.</p>
-      <figure class="card accent bracket-stage">
-        <figcaption>The highlighted interval is the bracket we keep. The scale stays fixed.</figcaption>
-        <div aria-hidden="true">
-          <div class="bracket-scale"><div class="bracket-fill"></div></div>
-          <div class="ticks">
-            <span style="grid-column: 1">1</span><span style="grid-column: 3">1.25</span>
-            <span style="grid-column: 4">1.375</span><span style="grid-column: 5">1.5</span>
-            <span style="grid-column: 9">2</span>
-          </div>
+      <div class="grid bracket-stage">
+        <figure>
+          <svg class="bracket-plot" viewBox="0 0 530 448" role="img" aria-label="Plot of x squared minus two. The curve crosses zero at square root of two. Three midpoint tests shrink the interval around the crossing.">
+            <g class="plot-grid">
+              <path d="M70 42H490 M70 126H490 M70 210H490 M70 294H490 M175 42V294 M280 42V294 M385 42V294 M490 42V294"/>
+            </g>
+            <path class="plot-axis" d="M70 42V294H490 M70 210H490 M70 294v6 M175 294v6 M227.5 294v6 M280 294v6 M490 294v6"/>
+            <path class="root-guide" d="M243.97 210V294 M243.97 332V429"/>
+            <path class="parabola" d="M70 294 Q280 210 490 42"/>
+            <g class="plot-text" text-anchor="end">
+              <text x="61" y="49">2</text><text x="61" y="133">1</text>
+              <text x="61" y="217">0</text><text x="61" y="301">−1</text>
+            </g>
+            <g class="plot-text" text-anchor="middle">
+              <text x="70" y="320">1</text><text x="175" y="320">1.25</text>
+              <text x="227.5" y="320">1.375</text><text x="280" y="320">1.5</text>
+              <text x="490" y="320">2</text>
+            </g>
+            <g class="plot-text">
+              <text x="17" y="29" class="variable">f(x)</text>
+              <text x="509" y="318" class="variable">x</text>
+              <text x="15" y="351" class="variable">n</text>
+              <text x="260" y="239">√2</text>
+            </g>
+            <circle class="root-marker" cx="243.97" cy="210" r="5"/>
+            <g class="bracket-row">
+              <text x="46" y="351">0</text>
+              <path d="M70 345H490 M70 339v12 M490 339v12"/>
+            </g>
+            <g class="bracket-row fragment" data-fragment-index="0">
+              <circle cx="280" cy="189" r="5"/>
+              <text x="46" y="376">1</text>
+              <path d="M70 370H280 M70 364v12 M280 364v12"/>
+            </g>
+            <g class="bracket-row fragment" data-fragment-index="1">
+              <circle cx="175" cy="246.75" r="5"/>
+              <text x="46" y="401">2</text>
+              <path d="M175 395H280 M175 389v12 M280 389v12"/>
+            </g>
+            <g class="bracket-row fragment" data-fragment-index="2">
+              <circle cx="227.5" cy="219.1875" r="5"/>
+              <text x="46" y="426">3</text>
+              <path d="M227.5 420H280 M227.5 414v12 M280 414v12"/>
+            </g>
+          </svg>
+          <figcaption>Each bracket keeps the zero crossing in view.</figcaption>
+        </figure>
+        <div class="card accent bracket-data">
+          <table>
+            <thead><tr><th scope="col">Left edge<br>(<i>a</i>, <i>f</i>(<i>a</i>))</th><th scope="col">Right edge<br>(<i>b</i>, <i>f</i>(<i>b</i>))</th><th scope="col">Midpoint<br><i>c</i></th><th scope="col">Value<br><i>f</i>(<i>c</i>)</th><th scope="col">Bracket<br>retained</th></tr></thead>
+            <tbody>
+              <tr><td>(1, −1)</td><td>(2, +2)</td><td>—</td><td>—</td><td>[1, 2]</td></tr>
+              <tr class="fragment" data-fragment-index="0"><td>(1, −1)</td><td>(2, +2)</td><td>1.5</td><td>+0.25</td><td>[1, 1.5]</td></tr>
+              <tr class="fragment" data-fragment-index="1"><td>(1, −1)</td><td>(1.5, +0.25)</td><td>1.25</td><td>−0.4375</td><td>[1.25, 1.5]</td></tr>
+              <tr class="fragment" data-fragment-index="2"><td>(1.25, −0.4375)</td><td>(1.5, +0.25)</td><td>1.375</td><td>−0.109375</td><td>[1.375, 1.5]</td></tr>
+            </tbody>
+          </table>
+          <p class="note">An endpoint or midpoint that gives exactly zero ends the search.</p>
         </div>
-        <table>
-          <thead><tr><th scope="col">Left edge (<i>a</i>, <i>f</i>(<i>a</i>))</th><th scope="col">Right edge (<i>b</i>, <i>f</i>(<i>b</i>))</th><th scope="col">Midpoint <i>c</i></th><th scope="col">Value <i>f</i>(<i>c</i>)</th><th scope="col">Bracket retained</th></tr></thead>
-          <tbody>
-            <tr><td>(1, −1)</td><td>(2, +2)</td><td>—</td><td>—</td><td>[1, 2]</td></tr>
-            <tr class="fragment fade-up round-first"><td>(1, −1)</td><td>(2, +2)</td><td>1.5</td><td>+0.25</td><td>[1, 1.5]</td></tr>
-            <tr class="fragment fade-up round-second"><td>(1, −1)</td><td>(1.5, +0.25)</td><td>1.25</td><td>−0.4375</td><td>[1.25, 1.5]</td></tr>
-            <tr class="fragment fade-up round-third"><td>(1.25, −0.4375)</td><td>(1.5, +0.25)</td><td>1.375</td><td>−0.109375</td><td>[1.375, 1.5]</td></tr>
-          </tbody>
-        </table>
-      </figure>
-      <p class="note fragment">If an endpoint or a tested midpoint gives zero, we can return it immediately.</p>
-    </div><aside class="notes">Each row starts with the edge positions and their function values before that trial. Before each advance, ask which half to keep. The midpoint and its value replace one edge together, so the retained bracket still has opposite signs at its endpoints. The third trial keeps [1.375, 1.5]. Week 8 minimized functions; for this function the minimum occurs at x = 0, while the positive root is √2.</aside></section>
+      </div>
+    </div><aside class="notes">Point to the crossing at √2. It is marked here because we know the answer for this example. Each row starts with the edge positions and their function values. Before each advance, ask which half to keep. The dot shows the value evaluated on the curve, and the bar below the graph uses the same x scale. Compare the bars to see how both signs survive while the widths halve. The third trial keeps [1.375, 1.5].</aside></section>
 
     <section id="width"><div class="panel">
       <p class="kicker">01 · Find a zero · §10.1</p>
-      <h2>The bracket gives a stopping rule</h2>
+      <h2>How small is the <i>n</i>th bracket?</h2>
       <div class="grid">
         <div class="card accent">
           <p class="eyebrow">After <i>n</i> halvings</p>
           <p class="equation">width = (<i>b</i> − <i>a</i>) / 2<sup><i>n</i></sup></p>
+          <p>Since 2<sup>10</sup> = 1,024 ≈ 10<sup>3</sup>, 30 cuts give 2<sup>−30</sup> ≈ 10<sup>−9</sup> of the starting width.</p>
           <p>Once the width is at most <code>xtol</code>, the midpoint is within <code>xtol/2</code> of some root in exact arithmetic.</p>
         </div>
         <div>
@@ -293,19 +344,19 @@ THE SOFTWARE. -->
         </div>
       </div>
       <p class="note">The width and <code>xtol</code> have the same units as <i>x</i>; this example is dimensionless.</p>
-    </div></section>
+    </div><aside class="notes">Every ten cuts shrink the width by roughly a thousand. For [1,2] the starting width is 1, so after 30 cuts it is about 9.31 × 10⁻¹⁰, with a midpoint error bounded by half that width.</aside></section>
 
     <section id="short-circuit"><div class="panel">
       <p class="kicker">01 · Find a zero · §10.1.1</p>
-      <h2>Julia can skip an unsafe lookup</h2>
+      <h2>Short-circuit evaluation in Julia</h2>
       <div class="grid wide-left">
         <div>
-          <pre data-source-lines="78–82"><code class="language-julia" data-reveal-after="3,4">values = [8, 3, 5]
+          <pre data-source-lines="89–93"><code class="language-julia">values = [8, 3, 5]
 index = 4
 in_bounds = 1 &lt;= index &lt;= length(values)
 println(in_bounds &amp;&amp; values[index] &gt; 0)
 in_bounds || println("Index is outside the vector")</code></pre>
-          <pre class="output fragment" data-fragment-index="2"><code>false
+          <pre class="output"><code>false
 Index is outside the vector</code></pre>
         </div>
         <div>
@@ -313,7 +364,7 @@ Index is outside the vector</code></pre>
             <h3><code>A &amp;&amp; B</code></h3>
             <p>Evaluate <code>B</code> only when <code>A</code> is true. Here Julia skips <code>values[4]</code>.</p>
           </div>
-          <div class="card fragment fade-up" data-fragment-index="2">
+          <div class="card">
             <h3><code>A || B</code></h3>
             <p>Evaluate <code>B</code> only when <code>A</code> is false. We can print a warning or stop with an error.</p>
           </div>
@@ -325,7 +376,7 @@ Index is outside the vector</code></pre>
     <section id="bisect-inputs"><div class="panel">
       <p class="kicker">01 · Find a zero · §10.1.2</p>
       <h2>Check the starting bracket</h2>
-      <pre class="dense" data-source-lines="116–131"><code class="language-julia" data-reveal-after="7,11,13">function bisect(f, a, b; xtol=1e-10, maxiter::Integer=100)
+      <pre class="dense" data-source-lines="127–142"><code class="language-julia">function bisect(f, a, b; xtol=1e-10, maxiter::Integer=100)
     if !(isfinite(a) &amp;&amp; isfinite(b) &amp;&amp; a &lt; b)
         throw(ArgumentError("expected finite endpoints with a &lt; b"))
     end
@@ -347,7 +398,7 @@ Index is outside the vector</code></pre>
     <section id="bisect-loop"><div class="panel">
       <p class="kicker">01 · Find a zero · §10.1.2</p>
       <h2>Move the endpoint and its residual together</h2>
-      <pre class="dense" data-source-lines="133–151"><code class="language-julia" data-reveal-after="7,10">    for iteration in 0:maxiter
+      <pre class="dense" data-source-lines="144–162"><code class="language-julia">    for iteration in 0:maxiter
         mid = a / 2 + b / 2
         b - a &lt;= xtol &amp;&amp; return mid
         iteration == maxiter &amp;&amp; break
@@ -374,12 +425,12 @@ end</code></pre>
       <h2>Check the root and the endpoint case</h2>
       <div class="grid wide-left">
         <div>
-          <pre class="dense" data-source-lines="153–157"><code class="language-julia" data-reveal-after="3,4">sqrt_residual(x) = x^2 - 2
+          <pre class="dense" data-source-lines="164–168"><code class="language-julia">sqrt_residual(x) = x^2 - 2
 root = bisect(sqrt_residual, 1.0, 2.0)
 println(round(root; digits=8))
 println(abs(sqrt_residual(root)) &lt; 1e-9)
 println(bisect(x -&gt; x - 2, 1.0, 2.0))</code></pre>
-          <pre class="output fragment" data-fragment-index="2"><code>1.41421356
+          <pre class="output"><code>1.41421356
 true
 2.0</code></pre>
         </div>
@@ -395,42 +446,49 @@ true
       <h2>At the same position, which way is it moving?</h2>
       <div class="grid">
         <div class="card">
-          <p class="eyebrow">Physics · Ideal spring</p>
+          <p class="eyebrow">Ideal spring · One second-order equation</p>
           <p class="equation"><i>m</i> d<sup>2</sup><i>x</i>/d<i>t</i><sup>2</sup> = −<i>kx</i></p>
           <p>Measure <i>x</i> (m) from equilibrium along a fixed axis. With <i>k</i> in N/m and <i>m</i> in kg, <i>ω</i><sub>0</sub> is in rad/s. At <i>x</i> &gt; 0, the acceleration is negative.</p>
         </div>
         <div class="card accent fragment fade-up">
-          <p class="eyebrow">The initial-value problem</p>
+          <p class="eyebrow">The same motion · Two first-order equations</p>
+          <p>Define <i>v</i> = d<i>x</i>/d<i>t</i>. The second derivative of <i>x</i> is now the first derivative of <i>v</i>:</p>
           <p class="equation">d<i>x</i>/d<i>t</i> = <i>v</i>, &ensp; d<i>v</i>/d<i>t</i> = −(<i>k</i>/<i>m</i>)<i>x</i></p>
           <p>Store <i>u</i> = [<i>x</i>, <i>v</i>] and give both components at the start. Here <i>t</i> is in seconds, <i>v</i> in m/s, and <i>ω</i><sub>0</sub> = √(<i>k</i>/<i>m</i>).</p>
         </div>
       </div>
       <p class="note">For a linear spring with one-dimensional motion and no drive or damping, a mass at rest at equilibrium stays there.</p>
-    </div><aside class="notes">Start with Newton’s law and Hooke’s force: m d²x/dt² = −kx. Define v = dx/dt; then dx/dt = v and dv/dt = −(k/m)x = −ω₀²x. Dividing the force by the mass gives the acceleration. Write the derivative of [x, v] in the same order: [v, −ω₀²x]. Hooke’s law describes the linear response near equilibrium; large extensions can change it. Ask what differs between the two states at x = 0 moving in opposite directions: the force agrees, while the position derivatives have opposite signs.</aside></section>
+    </div><aside class="notes">Start with Newton’s law and Hooke’s force: m d²x/dt² = −kx. Introduce v = dx/dt, so the second derivative of x becomes the first derivative of v. The system dx/dt = v and dv/dt = −(k/m)x = −ω₀²x is equivalent to the original second-order equation. The two initial values x and v let us step both entries together. Hooke’s law describes the linear response near equilibrium; large extensions can change it. Ask what differs between the two states at x = 0 moving in opposite directions: the force agrees, while the position derivatives have opposite signs.</aside></section>
 
     <section id="euler"><div class="panel">
       <p class="kicker">02 · Follow the spring · §10.3</p>
       <h2>Euler extends the slope we have now</h2>
-      <p class="equation"><i>u</i><sub>j+1</sub> = <i>u</i><sub>j</sub> + <i>h</i> (d<i>u</i>/d<i>t</i>)<sub>j</sub></p>
-      <div class="grid">
-        <div class="card">
-          <p class="eyebrow">Use the old state twice</p>
-          <p class="equation"><i>x</i><sub>j+1</sub> = <i>x</i><sub>j</sub> + <i>hv</i><sub>j</sub></p>
-          <p class="equation"><i>v</i><sub>j+1</sub> = <i>v</i><sub>j</sub> − <i>hω</i><sub>0</sub><sup>2</sup><i>x</i><sub>j</sub></p>
-        </div>
+      <div class="grid art-right">
         <div>
-          <p>Release from <i>x</i> = 1 m with <i>v</i> = 0, <i>ω</i><sub>0</sub> = 2 rad/s, and take a step of <i>h</i> = 0.1 s.</p>
-          <div class="card accent fragment fade-up">
-            <p>Euler predicts <strong>1 m</strong> and <strong>−0.4 m/s</strong> after the step. The starting velocity was zero, so Euler left the position unchanged.</p>
+          <div class="card">
+            <p class="eyebrow">The derivative at <i>t</i><sub>j</sub></p>
+            <p class="equation small">
+              <i>u̇</i><sub>j</sub> = lim<sub><i>h</i>→0</sub>
+              <span class="fraction"><span><i>u</i>(<i>t</i><sub>j</sub> + <i>h</i>) − <i>u</i>(<i>t</i><sub>j</sub>)</span><span><i>h</i></span></span>
+            </p>
+          </div>
+          <div class="card accent">
+            <p>For a short step, use the slope we know, <i>u̇</i><sub>j</sub>, to estimate the change <i>h u̇</i><sub>j</sub>. Add that change to the old state:</p>
+            <p class="equation small"><i>u</i><sub>j+1</sub> = <i>u</i><sub>j</sub> + <i>h u̇</i><sub>j</sub></p>
           </div>
         </div>
+        <figure class="euler-art">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdodD0iMzg2IiB2aWV3Qm94PSIwIDAgNjQwIDM4NiI+CiAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjUiPgogICAgPHBhdGggZD0iTTEwMiA1M1YyOTdINjEwIiBzdHJva2U9IiM1MTY2NmUiLz4KICAgIDxwYXRoIGQ9Ik0xMDIgMjQ3LjJINDUyIE00NTIgMTYxLjk3VjI5NyIgc3Ryb2tlPSIjODU5YjlkIiBzdHJva2UtZGFzaGFycmF5PSI1IDUiLz4KICAgIDxwYXRoIGQ9Ik0xMDIgMzQ3SDQ1MiBNMTAyIDM0MFYzNTQgTTQ1MiAzNDBWMzU0IiBzdHJva2U9IiM0NjVjNjUiLz4KICA8L2c+CiAgPHBhdGggZD0iTTEwMiAyNDcuMiBDMjE4LjY3IDIyNS4yIDMzNS4zMyAxOTguMjQgNDUyIDE2MS45NyBDNDk4LjY3IDE0Ny40NiA1NDUuMzMgMTMxLjExIDU5MiAxMTMuMzgiCiAgICAgICAgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDE2YjhiIiBzdHJva2Utd2lkdGg9IjMuNSIvPgogIDxwYXRoIGQ9Ik00NTIgMTgxLjJWMjQ3LjJINDQ1IiBmaWxsPSJub25lIiBzdHJva2U9IiM5ZjNkMjgiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPHBhdGggZD0iTTEwMiAyNDcuMkw0NTIgMTgxLjIiIHN0cm9rZT0iIzlmM2QyOCIgc3Ryb2tlLXdpZHRoPSIzLjUiLz4KICA8Y2lyY2xlIGN4PSIxMDIiIGN5PSIyNDcuMiIgcj0iNSIgZmlsbD0iIzE2MjgzNyIvPgogIDxjaXJjbGUgY3g9IjQ1MiIgY3k9IjE2MS45NyIgcj0iNSIgZmlsbD0id2hpdGUiIHN0cm9rZT0iIzQxNmI4YiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8Y2lyY2xlIGN4PSI0NTIiIGN5PSIxODEuMiIgcj0iNSIgZmlsbD0iIzlmM2QyOCIvPgogIDxnIGZpbGw9IiMxNjI4MzciIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIyNCIgZm9udC1zdHlsZT0iaXRhbGljIj4KICAgIDx0ZXh0IHg9Ijc3IiB5PSI0NyI+dTwvdGV4dD4KICAgIDx0ZXh0IHg9IjYxNSIgeT0iMzAyIj50PC90ZXh0PgogICAgPHRleHQgeD0iOTUiIHk9IjMyNCI+dDx0c3BhbiBiYXNlbGluZS1zaGlmdD0ic3ViIiBmb250LXNpemU9IjE2Ij5qPC90c3Bhbj48L3RleHQ+CiAgICA8dGV4dCB4PSI0MzEiIHk9IjMyNCI+dDx0c3BhbiBiYXNlbGluZS1zaGlmdD0ic3ViIiBmb250LXNpemU9IjE2Ij5qKzE8L3RzcGFuPjwvdGV4dD4KICAgIDx0ZXh0IHg9IjI3MSIgeT0iMzc1Ij5oPC90ZXh0PgogICAgPHRleHQgeD0iNjYiIHk9IjI1MyI+dTx0c3BhbiBiYXNlbGluZS1zaGlmdD0ic3ViIiBmb250LXNpemU9IjE2Ij5qPC90c3Bhbj48L3RleHQ+CiAgICA8dGV4dCB4PSI0NjYiIHk9IjIzMyIgZmlsbD0iIzlmM2QyOCI+aCB1zIc8dHNwYW4gYmFzZWxpbmUtc2hpZnQ9InN1YiIgZm9udC1zaXplPSIxNiI+ajwvdHNwYW4+PC90ZXh0PgogIDwvZz4KICA8ZyBmb250LWZhbWlseT0ic3lzdGVtLXVpLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIxIj4KICAgIDx0ZXh0IHg9IjQ3MiIgeT0iMTMyIiBmaWxsPSIjNDE2YjhiIj5FeGFjdDwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ2NiIgeT0iMTg4IiBmaWxsPSIjOWYzZDI4Ij5FdWxlcjwvdGV4dD4KICA8L2c+Cjwvc3ZnPgo=" alt="The exact scalar trajectory curves above the forward Euler tangent line at the next time. The horizontal step is h and the Euler rise is h times the slope at the old point.">
+          <figcaption>Extend the tangent to the next time. Then compute a fresh slope at the Euler point.</figcaption>
+        </figure>
       </div>
-    </div><aside class="notes">The exact position is already moving inward over this interval. Here the update keeps the old state for both right-hand sides; using the newly updated velocity would give a different integrator.</aside></section>
+      <p class="note">For the spring, the two entries give <i>x</i><sub>j+1</sub> = <i>x</i><sub>j</sub> + <i>hv</i><sub>j</sub> and <i>v</i><sub>j+1</sub> = <i>v</i><sub>j</sub> − <i>hω</i><sub>0</sub><sup>2</sup><i>x</i><sub>j</sub>.</p>
+    </div><aside class="notes">The derivative is the limit of the secant slope as h tends to zero. For a finite h, approximate that slope with the left-hand tangent, multiply by h, and rearrange. The illustration uses the scalar example u′ = u, u(0) = 1, with h = 0.5; the same update works componentwise for the spring. Both spring right-hand sides use the old state. At x = 1 m, v = 0, ω₀ = 2 rad/s, and h = 0.1 s, Euler leaves x unchanged and sets v = −0.4 m/s, even though the exact position is already moving inward.</aside></section>
 
     <section id="euler-loop"><div class="panel">
       <p class="kicker">02 · Follow the spring · §10.3</p>
       <h2>Give the loop a derivative function</h2>
-      <pre class="dense" data-source-lines="231–247"><code class="language-julia" data-reveal-after="4,10,12">function oscillator(u, omega0, t)
+      <pre class="dense" data-source-lines="258–274"><code class="language-julia" data-reveal-after="5">function oscillator(u, omega0, t)
     x, v = u
     return [v, -omega0^2 * x]
 end
@@ -448,19 +506,19 @@ function forward_euler(derivative, u0, times::AbstractRange, parameter)
     return states
 end</code></pre>
       <p class="note"><code>times</code> is an evenly spaced, increasing range in seconds. The derivative returns entries in the order of <code>u</code>. Here the force has no explicit time dependence.</p>
-    </div><aside class="notes">The input grid gives the fixed step h. float.(u0) creates a floating-point state that can hold fractions. After storing the initial state, each pass appends exactly one new state. Unlike a force-law function, this loop can be reused for a different model.</aside></section>
+    </div><aside class="notes">Start with oscillator: it tells us the rates of change for this spring. Then reveal forward_euler: it takes those rates and advances the state. The input grid gives the fixed step h. float.(u0) creates a floating-point state that can hold fractions. After storing the initial state, each pass appends exactly one new state. The same loop also works with a different derivative.</aside></section>
 
     <section id="euler-first"><div class="panel">
       <p class="kicker">02 · Follow the spring · §10.3</p>
       <h2>The initial state occupies index 1</h2>
       <div class="grid wide-left">
         <div>
-          <pre data-source-lines="249–253"><code class="language-julia" data-reveal-after="3,4">omega0 = 2.0
+          <pre data-source-lines="276–280"><code class="language-julia">omega0 = 2.0
 u0 = [1.0, 0.0]
 times = range(0.0, 2.0; step=0.1)
 euler_states = forward_euler(oscillator, u0, times, omega0)
 println(euler_states[2])</code></pre>
-          <pre class="output fragment" data-fragment-index="2"><code>[1.0, -0.4]</code></pre>
+          <pre class="output"><code>[1.0, -0.4]</code></pre>
         </div>
         <div class="card accent">
           <p><strong>21 times, 20 steps.</strong> Each step advances from one time in the range to the next. Index 2 is the first state that Euler computes.</p>
@@ -473,7 +531,7 @@ println(euler_states[2])</code></pre>
       <h2>Where does the extra energy come from?</h2>
       <div class="grid wide-left">
         <div>
-          <pre data-source-lines="284–291"><code class="language-julia" data-reveal-after="4">function oscillator_energy(u, omega0)
+          <pre data-source-lines="311–318"><code class="language-julia">function oscillator_energy(u, omega0)
     x, v = u
     return (v^2 + omega0^2 * x^2) / 2
 end
@@ -481,30 +539,30 @@ end
 energy_before = oscillator_energy(u0, omega0)
 energy_after = oscillator_energy(euler_states[2], omega0)
 println(round(energy_after / energy_before; digits=2))</code></pre>
-          <pre class="output fragment" data-fragment-index="1"><code>1.04</code></pre>
+          <pre class="output"><code>1.04</code></pre>
+          <p class="note">The first update adds 4%. The factor applies at every step: ℰ<sub>j+1</sub> = (1 + <i>h</i><sup>2</sup><i>ω</i><sub>0</sub><sup>2</sup>) ℰ<sub>j</sub>.</p>
         </div>
-        <div class="card accent">
-          <p class="eyebrow">Energy per unit mass · J/kg</p>
-          <p class="equation">ℰ = (<i>v</i><sup>2</sup> + <i>ω</i><sub>0</sub><sup>2</sup><i>x</i><sup>2</sup>) / 2</p>
-          <p>Exactly constant in the ideal model. In Euler the cross terms cancel, leaving a factor of 1 + <i>h</i><sup>2</sup><i>ω</i><sub>0</sub><sup>2</sup> at every step.</p>
-        </div>
+        <figure>
+          <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xLy9FTiIKICAiaHR0cDovL3d3dy53My5vcmcvR3JhcGhpY3MvU1ZHLzEuMS9EVEQvc3ZnMTEuZHRkIj4KPHN2ZyB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgd2lkdGg9IjM2Ny4ycHQiIGhlaWdodD0iMjM0cHQiIHZpZXdCb3g9IjAgMCAzNjcuMiAyMzQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmVyc2lvbj0iMS4xIj4KIDxtZXRhZGF0YT4KICA8cmRmOlJERiB4bWxuczpkYz0iaHR0cDovL3B1cmwub3JnL2RjL2VsZW1lbnRzLzEuMS8iIHhtbG5zOmNjPSJodHRwOi8vY3JlYXRpdmVjb21tb25zLm9yZy9ucyMiIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+CiAgIDxjYzpXb3JrPgogICAgPGRjOnR5cGUgcmRmOnJlc291cmNlPSJodHRwOi8vcHVybC5vcmcvZGMvZGNtaXR5cGUvU3RpbGxJbWFnZSIvPgogICAgPGRjOmZvcm1hdD5pbWFnZS9zdmcreG1sPC9kYzpmb3JtYXQ+CiAgICA8ZGM6Y3JlYXRvcj4KICAgICA8Y2M6QWdlbnQ+CiAgICAgIDxkYzp0aXRsZT5NYXRwbG90bGliIHYzLjExLjAsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvPC9kYzp0aXRsZT4KICAgICA8L2NjOkFnZW50PgogICAgPC9kYzpjcmVhdG9yPgogICA8L2NjOldvcms+CiAgPC9yZGY6UkRGPgogPC9tZXRhZGF0YT4KIDxkZWZzPgogIDxzdHlsZSB0eXBlPSJ0ZXh0L2NzcyI+KntzdHJva2UtbGluZWpvaW46IHJvdW5kOyBzdHJva2UtbGluZWNhcDogYnV0dH08L3N0eWxlPgogPC9kZWZzPgogPGcgaWQ9ImZpZ3VyZV8xIj4KICA8ZyBpZD0icGF0Y2hfMSI+CiAgIDxwYXRoIGQ9Ik0gMCAyMzQgCkwgMzY3LjIgMjM0IApMIDM2Ny4yIDAgCkwgMCAwIAp6CiIgc3R5bGU9ImZpbGw6ICNmZmZmZmYiLz4KICA8L2c+CiAgPGcgaWQ9ImF4ZXNfMSI+CiAgIDxnIGlkPSJwYXRjaF8yIj4KICAgIDxwYXRoIGQ9Ik0gNDcuNjc0MzAzIDE5My45OTg3NDQgCkwgMzUzLjg2MjcyOSAxOTMuOTk4NzQ0IApMIDM1My44NjI3MjkgMy4wMDAyNCAKTCA0Ny42NzQzMDMgMy4wMDAyNCAKegoiIHN0eWxlPSJmaWxsOiAjZmZmZmZmIi8+CiAgIDwvZz4KICAgPGcgaWQ9Im1hdHBsb3RsaWIuYXhpc18xIj4KICAgIDxnIGlkPSJ4dGlja18xIj4KICAgICA8ZyBpZD0ibGluZTJkXzEiPgogICAgICA8cGF0aCBkPSJNIDQ3LjY3NDMwMyAxOTMuOTk4NzQ0IApMIDQ3LjY3NDMwMyAzLjAwMDI0IAoiIGNsaXAtcGF0aD0idXJsKCNwOGMwOGEzNTYwOCkiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICNkZGU3ZTI7IHN0cm9rZS13aWR0aDogMC44OyBzdHJva2UtbGluZWNhcDogc3F1YXJlIi8+CiAgICAgPC9nPgogICAgIDxnIGlkPSJsaW5lMmRfMiI+CiAgICAgIDxkZWZzPgogICAgICAgPHBhdGggaWQ9Im01ZmYwZmEyMDYyIiBkPSJNIDAgMCAKTCAwIDMuNSAKIiBzdHlsZT0ic3Ryb2tlOiAjMTYyODM3OyBzdHJva2Utd2lkdGg6IDAuOCIvPgogICAgICA8L2RlZnM+CiAgICAgIDxnPgogICAgICAgPHVzZSB4bGluazpocmVmPSIjbTVmZjBmYTIwNjIiIHg9IjQ3LjY3NDMwMyIgeT0iMTkzLjk5ODc0NCIgc3R5bGU9ImZpbGw6ICMxNjI4Mzc7IHN0cm9rZTogIzE2MjgzNzsgc3Ryb2tlLXdpZHRoOiAwLjgiLz4KICAgICAgPC9nPgogICAgIDwvZz4KICAgICA8ZyBpZD0idGV4dF8xIj4KICAgICAgPHRleHQgc3R5bGU9ImZvbnQtc2l6ZTogMTNweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IHRleHQtYW5jaG9yOiBtaWRkbGU7IGZpbGw6ICMxNjI4MzciIHg9IjQ3LjY3NDMwMyIgeT0iMjEwLjg3NTY5OCIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgNDcuNjc0MzAzIDIxMC44NzU2OTgpIj4wLjA8L3RleHQ+CiAgICAgPC9nPgogICAgPC9nPgogICAgPGcgaWQ9Inh0aWNrXzIiPgogICAgIDxnIGlkPSJsaW5lMmRfMyI+CiAgICAgIDxwYXRoIGQ9Ik0gMTI0LjIyMTQwOSAxOTMuOTk4NzQ0IApMIDEyNC4yMjE0MDkgMy4wMDAyNCAKIiBjbGlwLXBhdGg9InVybCgjcDhjMDhhMzU2MDgpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjZGRlN2UyOyBzdHJva2Utd2lkdGg6IDAuODsgc3Ryb2tlLWxpbmVjYXA6IHNxdWFyZSIvPgogICAgIDwvZz4KICAgICA8ZyBpZD0ibGluZTJkXzQiPgogICAgICA8Zz4KICAgICAgIDx1c2UgeGxpbms6aHJlZj0iI201ZmYwZmEyMDYyIiB4PSIxMjQuMjIxNDA5IiB5PSIxOTMuOTk4NzQ0IiBzdHlsZT0iZmlsbDogIzE2MjgzNzsgc3Ryb2tlOiAjMTYyODM3OyBzdHJva2Utd2lkdGg6IDAuOCIvPgogICAgICA8L2c+CiAgICAgPC9nPgogICAgIDxnIGlkPSJ0ZXh0XzIiPgogICAgICA8dGV4dCBzdHlsZT0iZm9udC1zaXplOiAxM3B4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IG1pZGRsZTsgZmlsbDogIzE2MjgzNyIgeD0iMTI0LjIyMTQwOSIgeT0iMjEwLjg3NTY5OCIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgMTI0LjIyMTQwOSAyMTAuODc1Njk4KSI+MC41PC90ZXh0PgogICAgIDwvZz4KICAgIDwvZz4KICAgIDxnIGlkPSJ4dGlja18zIj4KICAgICA8ZyBpZD0ibGluZTJkXzUiPgogICAgICA8cGF0aCBkPSJNIDIwMC43Njg1MTYgMTkzLjk5ODc0NCAKTCAyMDAuNzY4NTE2IDMuMDAwMjQgCiIgY2xpcC1wYXRoPSJ1cmwoI3A4YzA4YTM1NjA4KSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogI2RkZTdlMjsgc3Ryb2tlLXdpZHRoOiAwLjg7IHN0cm9rZS1saW5lY2FwOiBzcXVhcmUiLz4KICAgICA8L2c+CiAgICAgPGcgaWQ9ImxpbmUyZF82Ij4KICAgICAgPGc+CiAgICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtNWZmMGZhMjA2MiIgeD0iMjAwLjc2ODUxNiIgeT0iMTkzLjk5ODc0NCIgc3R5bGU9ImZpbGw6ICMxNjI4Mzc7IHN0cm9rZTogIzE2MjgzNzsgc3Ryb2tlLXdpZHRoOiAwLjgiLz4KICAgICAgPC9nPgogICAgIDwvZz4KICAgICA8ZyBpZD0idGV4dF8zIj4KICAgICAgPHRleHQgc3R5bGU9ImZvbnQtc2l6ZTogMTNweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IHRleHQtYW5jaG9yOiBtaWRkbGU7IGZpbGw6ICMxNjI4MzciIHg9IjIwMC43Njg1MTYiIHk9IjIxMC44NzU2OTgiIHRyYW5zZm9ybT0icm90YXRlKC0wIDIwMC43Njg1MTYgMjEwLjg3NTY5OCkiPjEuMDwvdGV4dD4KICAgICA8L2c+CiAgICA8L2c+CiAgICA8ZyBpZD0ieHRpY2tfNCI+CiAgICAgPGcgaWQ9ImxpbmUyZF83Ij4KICAgICAgPHBhdGggZD0iTSAyNzcuMzE1NjIyIDE5My45OTg3NDQgCkwgMjc3LjMxNTYyMiAzLjAwMDI0IAoiIGNsaXAtcGF0aD0idXJsKCNwOGMwOGEzNTYwOCkiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICNkZGU3ZTI7IHN0cm9rZS13aWR0aDogMC44OyBzdHJva2UtbGluZWNhcDogc3F1YXJlIi8+CiAgICAgPC9nPgogICAgIDxnIGlkPSJsaW5lMmRfOCI+CiAgICAgIDxnPgogICAgICAgPHVzZSB4bGluazpocmVmPSIjbTVmZjBmYTIwNjIiIHg9IjI3Ny4zMTU2MjIiIHk9IjE5My45OTg3NDQiIHN0eWxlPSJmaWxsOiAjMTYyODM3OyBzdHJva2U6ICMxNjI4Mzc7IHN0cm9rZS13aWR0aDogMC44Ii8+CiAgICAgIDwvZz4KICAgICA8L2c+CiAgICAgPGcgaWQ9InRleHRfNCI+CiAgICAgIDx0ZXh0IHN0eWxlPSJmb250LXNpemU6IDEzcHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogbWlkZGxlOyBmaWxsOiAjMTYyODM3IiB4PSIyNzcuMzE1NjIyIiB5PSIyMTAuODc1Njk4IiB0cmFuc2Zvcm09InJvdGF0ZSgtMCAyNzcuMzE1NjIyIDIxMC44NzU2OTgpIj4xLjU8L3RleHQ+CiAgICAgPC9nPgogICAgPC9nPgogICAgPGcgaWQ9Inh0aWNrXzUiPgogICAgIDxnIGlkPSJsaW5lMmRfOSI+CiAgICAgIDxwYXRoIGQ9Ik0gMzUzLjg2MjcyOSAxOTMuOTk4NzQ0IApMIDM1My44NjI3MjkgMy4wMDAyNCAKIiBjbGlwLXBhdGg9InVybCgjcDhjMDhhMzU2MDgpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjZGRlN2UyOyBzdHJva2Utd2lkdGg6IDAuODsgc3Ryb2tlLWxpbmVjYXA6IHNxdWFyZSIvPgogICAgIDwvZz4KICAgICA8ZyBpZD0ibGluZTJkXzEwIj4KICAgICAgPGc+CiAgICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtNWZmMGZhMjA2MiIgeD0iMzUzLjg2MjcyOSIgeT0iMTkzLjk5ODc0NCIgc3R5bGU9ImZpbGw6ICMxNjI4Mzc7IHN0cm9rZTogIzE2MjgzNzsgc3Ryb2tlLXdpZHRoOiAwLjgiLz4KICAgICAgPC9nPgogICAgIDwvZz4KICAgICA8ZyBpZD0idGV4dF81Ij4KICAgICAgPHRleHQgc3R5bGU9ImZvbnQtc2l6ZTogMTNweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IHRleHQtYW5jaG9yOiBtaWRkbGU7IGZpbGw6ICMxNjI4MzciIHg9IjM1My44NjI3MjkiIHk9IjIxMC44NzU2OTgiIHRyYW5zZm9ybT0icm90YXRlKC0wIDM1My44NjI3MjkgMjEwLjg3NTY5OCkiPjIuMDwvdGV4dD4KICAgICA8L2c+CiAgICA8L2c+CiAgICA8ZyBpZD0idGV4dF82Ij4KICAgICA8dGV4dCBzdHlsZT0iZm9udC1zaXplOiAxM3B4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IG1pZGRsZTsgZmlsbDogIzE2MjgzNyIgeD0iMjAwLjc2ODUxNiIgeT0iMjI3Ljg3NjcxMyIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgMjAwLjc2ODUxNiAyMjcuODc2NzEzKSI+VGltZSAocyk8L3RleHQ+CiAgICA8L2c+CiAgIDwvZz4KICAgPGcgaWQ9Im1hdHBsb3RsaWIuYXhpc18yIj4KICAgIDxnIGlkPSJ5dGlja18xIj4KICAgICA8ZyBpZD0ibGluZTJkXzExIj4KICAgICAgPHBhdGggZD0iTSA0Ny42NzQzMDMgMTg1LjI1MDcyMSAKTCAzNTMuODYyNzI5IDE4NS4yNTA3MjEgCiIgY2xpcC1wYXRoPSJ1cmwoI3A4YzA4YTM1NjA4KSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogI2RkZTdlMjsgc3Ryb2tlLXdpZHRoOiAwLjg7IHN0cm9rZS1saW5lY2FwOiBzcXVhcmUiLz4KICAgICA8L2c+CiAgICAgPGcgaWQ9ImxpbmUyZF8xMiI+CiAgICAgIDxkZWZzPgogICAgICAgPHBhdGggaWQ9Im05YjYyMWI3YTU1IiBkPSJNIDAgMCAKTCAtMy41IDAgCiIgc3R5bGU9InN0cm9rZTogIzE2MjgzNzsgc3Ryb2tlLXdpZHRoOiAwLjgiLz4KICAgICAgPC9kZWZzPgogICAgICA8Zz4KICAgICAgIDx1c2UgeGxpbms6aHJlZj0iI205YjYyMWI3YTU1IiB4PSI0Ny42NzQzMDMiIHk9IjE4NS4yNTA3MjEiIHN0eWxlPSJmaWxsOiAjMTYyODM3OyBzdHJva2U6ICMxNjI4Mzc7IHN0cm9rZS13aWR0aDogMC44Ii8+CiAgICAgIDwvZz4KICAgICA8L2c+CiAgICAgPGcgaWQ9InRleHRfNyI+CiAgICAgIDx0ZXh0IHN0eWxlPSJmb250LXNpemU6IDEzcHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogZW5kOyBmaWxsOiAjMTYyODM3IiB4PSI0MC42NzQzMDMiIHk9IjE5MC4xODkxOTgiIHRyYW5zZm9ybT0icm90YXRlKC0wIDQwLjY3NDMwMyAxOTAuMTg5MTk4KSI+MS4wPC90ZXh0PgogICAgIDwvZz4KICAgIDwvZz4KICAgIDxnIGlkPSJ5dGlja18yIj4KICAgICA8ZyBpZD0ibGluZTJkXzEzIj4KICAgICAgPHBhdGggZD0iTSA0Ny42NzQzMDMgMTEyLjM1MDUyOSAKTCAzNTMuODYyNzI5IDExMi4zNTA1MjkgCiIgY2xpcC1wYXRoPSJ1cmwoI3A4YzA4YTM1NjA4KSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogI2RkZTdlMjsgc3Ryb2tlLXdpZHRoOiAwLjg7IHN0cm9rZS1saW5lY2FwOiBzcXVhcmUiLz4KICAgICA8L2c+CiAgICAgPGcgaWQ9ImxpbmUyZF8xNCI+CiAgICAgIDxnPgogICAgICAgPHVzZSB4bGluazpocmVmPSIjbTliNjIxYjdhNTUiIHg9IjQ3LjY3NDMwMyIgeT0iMTEyLjM1MDUyOSIgc3R5bGU9ImZpbGw6ICMxNjI4Mzc7IHN0cm9rZTogIzE2MjgzNzsgc3Ryb2tlLXdpZHRoOiAwLjgiLz4KICAgICAgPC9nPgogICAgIDwvZz4KICAgICA8ZyBpZD0idGV4dF84Ij4KICAgICAgPHRleHQgc3R5bGU9ImZvbnQtc2l6ZTogMTNweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IHRleHQtYW5jaG9yOiBlbmQ7IGZpbGw6ICMxNjI4MzciIHg9IjQwLjY3NDMwMyIgeT0iMTE3LjI4OTAwNSIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgNDAuNjc0MzAzIDExNy4yODkwMDUpIj4xLjU8L3RleHQ+CiAgICAgPC9nPgogICAgPC9nPgogICAgPGcgaWQ9Inl0aWNrXzMiPgogICAgIDxnIGlkPSJsaW5lMmRfMTUiPgogICAgICA8cGF0aCBkPSJNIDQ3LjY3NDMwMyAzOS40NTAzMzYgCkwgMzUzLjg2MjcyOSAzOS40NTAzMzYgCiIgY2xpcC1wYXRoPSJ1cmwoI3A4YzA4YTM1NjA4KSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogI2RkZTdlMjsgc3Ryb2tlLXdpZHRoOiAwLjg7IHN0cm9rZS1saW5lY2FwOiBzcXVhcmUiLz4KICAgICA8L2c+CiAgICAgPGcgaWQ9ImxpbmUyZF8xNiI+CiAgICAgIDxnPgogICAgICAgPHVzZSB4bGluazpocmVmPSIjbTliNjIxYjdhNTUiIHg9IjQ3LjY3NDMwMyIgeT0iMzkuNDUwMzM2IiBzdHlsZT0iZmlsbDogIzE2MjgzNzsgc3Ryb2tlOiAjMTYyODM3OyBzdHJva2Utd2lkdGg6IDAuOCIvPgogICAgICA8L2c+CiAgICAgPC9nPgogICAgIDxnIGlkPSJ0ZXh0XzkiPgogICAgICA8dGV4dCBzdHlsZT0iZm9udC1zaXplOiAxM3B4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IGVuZDsgZmlsbDogIzE2MjgzNyIgeD0iNDAuNjc0MzAzIiB5PSI0NC4zODg4MTMiIHRyYW5zZm9ybT0icm90YXRlKC0wIDQwLjY3NDMwMyA0NC4zODg4MTMpIj4yLjA8L3RleHQ+CiAgICAgPC9nPgogICAgPC9nPgogICAgPGcgaWQ9InRleHRfMTAiPgogICAgIDx0ZXh0IHN0eWxlPSJmb250LXNpemU6IDEzcHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogbWlkZGxlOyBmaWxsOiAjMTYyODM3IiB4PSIxMi44NzcxOTMiIHk9Ijk4LjQ5OTQ5MiIgdHJhbnNmb3JtPSJyb3RhdGUoLTkwIDEyLjg3NzE5MyA5OC40OTk0OTIpIj7ihLAgLyDihLDigoA8L3RleHQ+CiAgICA8L2c+CiAgIDwvZz4KICAgPGcgaWQ9ImxpbmUyZF8xNyI+CiAgICA8cGF0aCBkPSJNIDQ3LjY3NDMwMyAxODUuMjUwNzIxIApMIDYyLjk4MzcyNCAxNzkuNDE4NzA2IApMIDc4LjI5MzE0NSAxNzMuMzUzNDEgCkwgOTMuNjAyNTY2IDE2Ny4wNDU1MDIgCkwgMTA4LjkxMTk4OCAxNjAuNDg1Mjc4IApMIDEyNC4yMjE0MDkgMTUzLjY2MjY0NSAKTCAxMzkuNTMwODMgMTQ2LjU2NzEwNiAKTCAxNTQuODQwMjUyIDEzOS4xODc3NDYgCkwgMTcwLjE0OTY3MyAxMzEuNTEzMjEyIApMIDE4NS40NTkwOTQgMTIzLjUzMTY5NiAKTCAyMDAuNzY4NTE2IDExNS4yMzA5MiAKTCAyMTYuMDc3OTM3IDEwNi41OTgxMTIgCkwgMjMxLjM4NzM1OCA5Ny42MTk5OTIgCkwgMjQ2LjY5Njc4IDg4LjI4Mjc0OCAKTCAyNjIuMDA2MjAxIDc4LjU3MjAxNCAKTCAyNzcuMzE1NjIyIDY4LjQ3Mjg1IApMIDI5Mi42MjUwNDQgNTcuOTY5NzIgCkwgMzA3LjkzNDQ2NSA0Ny4wNDY0NjQgCkwgMzIzLjI0Mzg4NiAzNS42ODYyNzggCkwgMzM4LjU1MzMwNyAyMy44NzE2ODUgCkwgMzUzLjg2MjcyOSAxMS41ODQ1MDggCiIgY2xpcC1wYXRoPSJ1cmwoI3A4YzA4YTM1NjA4KSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogIzlmM2QyODsgc3Ryb2tlLXdpZHRoOiAyLjE7IHN0cm9rZS1saW5lY2FwOiBzcXVhcmUiLz4KICAgPC9nPgogICA8ZyBpZD0ibGluZTJkXzE4Ij4KICAgIDxwYXRoIGQ9Ik0gNDcuNjc0MzAzIDE4NS4yNTA3MjEgCkwgNTUuMzI5MDEzIDE4My43OTI3MTcgCkwgNjIuOTgzNzI0IDE4Mi4zMjAxMzQgCkwgNzAuNjM4NDM0IDE4MC44MzI4MjQgCkwgNzguMjkzMTQ1IDE3OS4zMzA2NDEgCkwgODUuOTQ3ODU2IDE3Ny44MTM0MzYgCkwgOTMuNjAyNTY2IDE3Ni4yODEwNiAKTCAxMDEuMjU3Mjc3IDE3NC43MzMzNTkgCkwgMTA4LjkxMTk4OCAxNzMuMTcwMTgyIApMIDExNi41NjY2OTggMTcxLjU5MTM3MiAKTCAxMjQuMjIxNDA5IDE2OS45OTY3NzUgCkwgMTMxLjg3NjEyIDE2OC4zODYyMzIgCkwgMTM5LjUzMDgzIDE2Ni43NTk1ODMgCkwgMTQ3LjE4NTU0MSAxNjUuMTE2NjY4IApMIDE1NC44NDAyNTIgMTYzLjQ1NzMyMyAKTCAxNjIuNDk0OTYyIDE2MS43ODEzODYgCkwgMTcwLjE0OTY3MyAxNjAuMDg4Njg4IApMIDE3Ny44MDQzODQgMTU4LjM3OTA2NCAKTCAxODUuNDU5MDk0IDE1Ni42NTIzNDQgCkwgMTkzLjExMzgwNSAxNTQuOTA4MzU2IApMIDIwMC43Njg1MTYgMTUzLjE0NjkyOSAKTCAyMDguNDIzMjI2IDE1MS4zNjc4ODcgCkwgMjE2LjA3NzkzNyAxNDkuNTcxMDU1IApMIDIyMy43MzI2NDggMTQ3Ljc1NjI1NCAKTCAyMzEuMzg3MzU4IDE0NS45MjMzMDYgCkwgMjM5LjA0MjA2OSAxNDQuMDcyMDI4IApMIDI0Ni42OTY3OCAxNDIuMjAyMjM3IApMIDI1NC4zNTE0OSAxNDAuMzEzNzQ4IApMIDI2Mi4wMDYyMDEgMTM4LjQwNjM3NSAKTCAyNjkuNjYwOTEyIDEzNi40Nzk5MjcgCkwgMjc3LjMxNTYyMiAxMzQuNTM0MjE1IApMIDI4NC45NzAzMzMgMTMyLjU2OTA0NyAKTCAyOTIuNjI1MDQ0IDEzMC41ODQyMjYgCkwgMzAwLjI3OTc1NCAxMjguNTc5NTU3IApMIDMwNy45MzQ0NjUgMTI2LjU1NDg0MiAKTCAzMTUuNTg5MTc1IDEyNC41MDk4NzkgCkwgMzIzLjI0Mzg4NiAxMjIuNDQ0NDY3IApMIDMzMC44OTg1OTcgMTIwLjM1ODQgCkwgMzM4LjU1MzMwNyAxMTguMjUxNDczIApMIDM0Ni4yMDgwMTggMTE2LjEyMzQ3NyAKTCAzNTMuODYyNzI5IDExMy45NzQyMDEgCiIgY2xpcC1wYXRoPSJ1cmwoI3A4YzA4YTM1NjA4KSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZS1kYXNoYXJyYXk6IDcuNzcsMy4zNjsgc3Ryb2tlLWRhc2hvZmZzZXQ6IDA7IHN0cm9rZTogIzA3NWM1ODsgc3Ryb2tlLXdpZHRoOiAyLjEiLz4KICAgPC9nPgogICA8ZyBpZD0ibGluZTJkXzE5Ij4KICAgIDxwYXRoIGQ9Ik0gNDcuNjc0MzAzIDE4NS4yNTA3MjEgCkwgMzUzLjg2MjcyOSAxODUuMjUwNzIxIAoiIGNsaXAtcGF0aD0idXJsKCNwOGMwOGEzNTYwOCkiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2UtZGFzaGFycmF5OiAxLjcsMi44MDU7IHN0cm9rZS1kYXNob2Zmc2V0OiAwOyBzdHJva2U6ICM0NjVjNjU7IHN0cm9rZS13aWR0aDogMS43Ii8+CiAgIDwvZz4KICAgPGcgaWQ9InBhdGNoXzMiPgogICAgPHBhdGggZD0iTSA0Ny42NzQzMDMgMTkzLjk5ODc0NCAKTCA0Ny42NzQzMDMgMy4wMDAyNCAKIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjNTE2NjZlOyBzdHJva2Utd2lkdGg6IDAuODsgc3Ryb2tlLWxpbmVqb2luOiBtaXRlcjsgc3Ryb2tlLWxpbmVjYXA6IHNxdWFyZSIvPgogICA8L2c+CiAgIDxnIGlkPSJwYXRjaF80Ij4KICAgIDxwYXRoIGQ9Ik0gNDcuNjc0MzAzIDE5My45OTg3NDQgCkwgMzUzLjg2MjcyOSAxOTMuOTk4NzQ0IAoiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICM1MTY2NmU7IHN0cm9rZS13aWR0aDogMC44OyBzdHJva2UtbGluZWpvaW46IG1pdGVyOyBzdHJva2UtbGluZWNhcDogc3F1YXJlIi8+CiAgIDwvZz4KICAgPGcgaWQ9ImxlZ2VuZF8xIj4KICAgIDxnIGlkPSJsaW5lMmRfMjAiPgogICAgIDxwYXRoIGQ9Ik0gNTguNDc0MzAzIDE4LjcxODM2NSAKTCA3MC40NzQzMDMgMTguNzE4MzY1IApMIDgyLjQ3NDMwMyAxOC43MTgzNjUgCiIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogIzlmM2QyODsgc3Ryb2tlLXdpZHRoOiAyLjE7IHN0cm9rZS1saW5lY2FwOiBzcXVhcmUiLz4KICAgIDwvZz4KICAgIDxnIGlkPSJ0ZXh0XzExIj4KICAgICA8dGV4dCBzdHlsZT0iZm9udC1zaXplOiAxMnB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IHN0YXJ0IiB4PSI5Mi4wNzQzMDMiIHk9IjIyLjkxODM2NSIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgOTIuMDc0MzAzIDIyLjkxODM2NSkiPkV1bGVyLCBoID0gMC4xMCBzPC90ZXh0PgogICAgPC9nPgogICAgPGcgaWQ9ImxpbmUyZF8yMSI+CiAgICAgPHBhdGggZD0iTSA1OC40NzQzMDMgMzYuNzE5MzAzIApMIDcwLjQ3NDMwMyAzNi43MTkzMDMgCkwgODIuNDc0MzAzIDM2LjcxOTMwMyAKIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlLWRhc2hhcnJheTogNy43NywzLjM2OyBzdHJva2UtZGFzaG9mZnNldDogMDsgc3Ryb2tlOiAjMDc1YzU4OyBzdHJva2Utd2lkdGg6IDIuMSIvPgogICAgPC9nPgogICAgPGcgaWQ9InRleHRfMTIiPgogICAgIDx0ZXh0IHN0eWxlPSJmb250LXNpemU6IDEycHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogc3RhcnQiIHg9IjkyLjA3NDMwMyIgeT0iNDAuOTE5MzAzIiB0cmFuc2Zvcm09InJvdGF0ZSgtMCA5Mi4wNzQzMDMgNDAuOTE5MzAzKSI+RXVsZXIsIGggPSAwLjA1IHM8L3RleHQ+CiAgICA8L2c+CiAgICA8ZyBpZD0ibGluZTJkXzIyIj4KICAgICA8cGF0aCBkPSJNIDU4LjQ3NDMwMyA1NC43MjAyNCAKTCA3MC40NzQzMDMgNTQuNzIwMjQgCkwgODIuNDc0MzAzIDU0LjcyMDI0IAoiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2UtZGFzaGFycmF5OiAxLjcsMi44MDU7IHN0cm9rZS1kYXNob2Zmc2V0OiAwOyBzdHJva2U6ICM0NjVjNjU7IHN0cm9rZS13aWR0aDogMS43Ii8+CiAgICA8L2c+CiAgICA8ZyBpZD0idGV4dF8xMyI+CiAgICAgPHRleHQgc3R5bGU9ImZvbnQtc2l6ZTogMTJweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IHRleHQtYW5jaG9yOiBzdGFydCIgeD0iOTIuMDc0MzAzIiB5PSI1OC45MjAyNCIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgOTIuMDc0MzAzIDU4LjkyMDI0KSI+RXhhY3Q8L3RleHQ+CiAgICA8L2c+CiAgIDwvZz4KICA8L2c+CiA8L2c+CiA8ZGVmcz4KICA8Y2xpcFBhdGggaWQ9InA4YzA4YTM1NjA4Ij4KICAgPHJlY3QgeD0iNDcuNjc0MzAzIiB5PSIzLjAwMDI0IiB3aWR0aD0iMzA2LjE4ODQyNiIgaGVpZ2h0PSIxOTAuOTk4NTA0Ii8+CiAgPC9jbGlwUGF0aD4KIDwvZGVmcz4KPC9zdmc+Cg==" alt="Relative spring energy rises from one to about 2.19 with a 0.10-second Euler step and to about 1.49 with a 0.05-second step. The exact curve stays at one.">
+          <figcaption>Energy relative to its initial value. A smaller step slows the numerical gain.</figcaption>
+        </figure>
       </div>
-      <p class="note fragment">The numerical gain comes from the update rule. There is no source of energy in the physical model.</p>
-    </div><aside class="notes">Expand the potential term using x+h v and the kinetic term using v−h ω₀² x. The opposite cross terms cancel. The remaining h² terms are h²ω₀² times the old energy. At x=1 and v=0 Euler adds kinetic energy without decreasing potential energy on the first step.</aside></section>
+      <p class="note">The exact spring conserves the energy per unit mass ℰ = (<i>v</i><sup>2</sup> + <i>ω</i><sub>0</sub><sup>2</sup><i>x</i><sup>2</sup>)/2, in J/kg.</p>
+    </div><aside class="notes">Expand the potential term using x+h v and the kinetic term using v−h ω₀² x. The opposite cross terms cancel. The remaining h² terms are h²ω₀² times the old energy. Chapter 10 §10.3.1 derives this factor. At x=1 and v=0 Euler adds kinetic energy without decreasing potential energy on the first step. The graph applies that factor repeatedly over two seconds at ω₀ = 2 rad/s. Both numerical runs gain energy, more slowly when h is smaller.</aside></section>
 
     <section id="refine"><div class="panel">
       <p class="kicker">02 · Follow the spring · §10.3.1</p>
       <h2>Halve the step and compare at 2 seconds</h2>
       <p>For release from rest at 1 m, the exact position is <i>x</i>(<i>t</i>) = (1 m) cos(<i>ω</i><sub>0</sub><i>t</i>).</p>
       <p class="note"><code>last(states)</code> picks the final state; <code>first</code> takes its first component, the position <i>x</i>.</p>
-      <pre data-source-lines="306–311"><code class="language-julia" data-reveal-after="3">exact_x(t) = cos(omega0 * t)
+      <pre data-source-lines="342–347"><code class="language-julia">exact_x(t) = cos(omega0 * t)
 finer_times = range(0.0, 2.0; step=0.05)
 finer_states = forward_euler(oscillator, u0, finer_times, omega0)
 coarse_error = abs(first(last(euler_states)) - exact_x(last(times)))
 fine_error = abs(first(last(finer_states)) - exact_x(last(finer_times)))
 println(round.([coarse_error, fine_error]; sigdigits=4))</code></pre>
-      <pre class="output fragment" data-fragment-index="1"><code>[0.3709, 0.1561]</code></pre>
-      <p class="note fragment">The final position error drops from about 0.37 m to 0.16 m. We would need to inspect other times to find the largest error along the trajectory.</p>
+      <pre class="output"><code>[0.3709, 0.1561]</code></pre>
+      <p class="note">The final position error drops from about 0.37 m to 0.16 m. We would need to inspect other times to find the largest error along the trajectory.</p>
     </div></section>
 
     <section id="ordinarydiffeq"><div class="panel">
@@ -516,7 +574,7 @@ println(round.([coarse_error, fine_error]; sigdigits=4))</code></pre>
           <h3>A higher-order method</h3>
           <p>Euler uses one slope per step. The method we’ll use samples several slopes and combines them to follow the curve more accurately.</p>
         </div>
-        <div class="card fragment fade-up">
+        <div class="card">
           <h3>A step size that adapts</h3>
           <p>The solver estimates the error on each trial. The package already implements the machinery that accepts or retries steps and saves the solution.</p>
         </div>
@@ -547,14 +605,14 @@ println(round.([coarse_error, fine_error]; sigdigits=4))</code></pre>
       <h2>Describe the problem, then choose the method</h2>
       <p>We provide <code>dudt(u, p, t)</code>: the function that returns the derivatives in state order. For the spring, we’ll pass <code>oscillator</code>.</p>
       <p class="note"><code>using Package: name1, name2</code> brings the listed names into scope. Here <code>SciMLBase</code> provides the common SciML interface for checking the solve’s status.</p>
-      <pre class="dense" data-source-lines="338–344"><code class="language-julia" data-reveal-after="5,6"># ODE solver template
+      <pre class="dense" data-source-lines="374–380"><code class="language-julia"># ODE solver template
 using OrdinaryDiffEq: ODEProblem, solve, Tsit5, SciMLBase
 
 interval = (t0, t1)
 problem = ODEProblem(dudt, u0, interval, parameters)
 solution = solve(problem, method; options...)
 SciMLBase.successful_retcode(solution) || error("solve failed")</code></pre>
-      <p class="note fragment" data-fragment-index="2">Here <code>method</code> and <code>options...</code> are placeholders. The status check stops execution if the solver reports an unsuccessful result.</p>
+      <p class="note">Here <code>method</code> and <code>options...</code> are placeholders. The status check stops execution if the solver reports an unsuccessful result.</p>
       <aside class="notes">Read using Package: name1, name2 as “bring just these names into scope from Package.” In this example ODEProblem, solve, and Tsit5 can be written without the OrdinaryDiffEq prefix. SciMLBase is the shared interface module for SciML solvers; we bring the module name into scope, then call its successful_retcode function with a dot. An ODEProblem holds the derivative function we provide, the initial state, the time span, and the model parameters. The next example chooses a method and sets the integrator options.</aside>
     </div></section>
 
@@ -562,7 +620,7 @@ SciMLBase.successful_retcode(solution) || error("solve failed")</code></pre>
       <p class="kicker">03 · Adaptive integration · §10.4</p>
       <h2>The same spring, sampled at the same times</h2>
       <p class="note"><code>Tsit5()</code> is one method option: the parentheses construct the fifth-order Runge–Kutta algorithm with its default settings. <code>first.(solution.u)</code> takes <i>x</i> from each saved state, just like <code>map(u -&gt; u[1], solution.u)</code>.</p>
-      <pre class="dense" data-source-lines="367–378"><code class="language-julia" data-reveal-after="4,6,7">using OrdinaryDiffEq: ODEProblem, solve, Tsit5, SciMLBase
+      <pre class="dense" data-source-lines="403–414"><code class="language-julia">using OrdinaryDiffEq: ODEProblem, solve, Tsit5, SciMLBase
 
 interval = (first(times), last(times))
 problem = ODEProblem(oscillator, u0, interval, omega0)
@@ -575,11 +633,11 @@ println(position_error &lt; 1e-8)
 println("Saved times: ", length(solution.t))
 println("Accepted steps: ", solution.stats.naccept)</code></pre>
       <div class="grid">
-        <pre class="output dense fragment" data-fragment-index="3"><code>Success
+        <pre class="output dense"><code>Success
 true
 Saved times: 21
 Accepted steps: 117</code></pre>
-        <div class="card accent fragment fade-up" data-fragment-index="3">
+        <div class="card accent">
           <p><code>solution.t[j]</code> is the saved time, and <code>solution.u[j]</code> is its full state. The largest saved position error is below 10<sup>−8</sup> m.</p>
         </div>
       </div>
@@ -590,16 +648,16 @@ Accepted steps: 117</code></pre>
       <h2>Give <code>map</code> its function in a <code>do</code> block</h2>
       <div class="grid wide-left">
         <div>
-          <pre data-source-lines="463–468"><code class="language-julia" data-reveal-after="1,5">numbers = (2, 3, 4)
+          <pre data-source-lines="499–504"><code class="language-julia">numbers = (2, 3, 4)
 squares = map(numbers) do number
     number^2
 end
 println(squares)
 println(map(number -&gt; number^2, numbers))</code></pre>
-          <pre class="output fragment" data-fragment-index="2"><code>(4, 9, 16)
+          <pre class="output"><code>(4, 9, 16)
 (4, 9, 16)</code></pre>
         </div>
-        <div class="card accent fragment fade-up" data-fragment-index="1">
+        <div class="card accent">
           <p>The block becomes the <strong>first argument</strong> to <code>map</code>. Its last expression gives the result for one input. A tuple comes back in the same order.</p>
         </div>
       </div>
@@ -609,26 +667,32 @@ println(map(number -&gt; number^2, numbers))</code></pre>
     <section id="gravity"><div class="panel">
       <p class="kicker">04 · Trace an orbit · §10.5</p>
       <h2>Replace the spring force with gravity</h2>
-      <div class="grid">
-        <div class="card">
-          <p class="eyebrow">Physics · Newtonian two-body motion</p>
-          <p class="equation">d<sup>2</sup><b>r</b>/d<i>t</i><sup>2</sup> = −(<i>Γ</i>/<i>r</i><sup>3</sup>) <b>r</b></p>
-          <p><b>r</b> = (<i>x</i>, <i>y</i>) is the relative position; <i>r</i> = √(<i>x</i><sup>2</sup> + <i>y</i><sup>2</sup>). The acceleration points inward with magnitude <i>Γ</i>/<i>r</i><sup>2</sup>.</p>
+      <div class="grid gravity-grid">
+        <div>
+          <div class="card">
+            <p class="eyebrow">Newtonian two-body motion</p>
+            <p class="equation small">d<sup>2</sup><b>r</b>/d<i>t</i><sup>2</sup> = −(<i>Γ</i>/<i>r</i><sup>3</sup>) <b>r</b></p>
+            <p>The relative position is <b>r</b> = (<i>x</i>, <i>y</i>) with length <i>r</i>. The force points toward the focus; velocity is tangent to the path.</p>
+          </div>
+          <div class="card accent fragment fade-up">
+            <p class="eyebrow">Choose convenient units</p>
+            <p><i>Γ</i> = <i>G</i>(<i>M</i><sub>1</sub> + <i>M</i><sub>2</sub>) has SI units m³/s². Choose length unit <i>L</i><sub>0</sub> and time unit <i>T</i><sub>0</sub> = √(<i>L</i><sub>0</sub><sup>3</sup>/<i>Γ</i>), so the scaled <i>Γ</i> is 1.</p>
+          </div>
         </div>
-        <div class="card accent fragment fade-up">
-          <p class="eyebrow">Choose convenient units</p>
-          <p><i>Γ</i> = <i>G</i>(<i>M</i><sub>1</sub> + <i>M</i><sub>2</sub>) is in m³/s² in SI. Choose a length unit <i>L</i><sub>0</sub> and time unit <i>T</i><sub>0</sub> = √(<i>L</i><sub>0</sub><sup>3</sup>/<i>Γ</i>). Speeds are in <i>L</i><sub>0</sub>/<i>T</i><sub>0</sub>; the scaled <i>Γ</i> is 1.</p>
-        </div>
+        <figure>
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1NDAiIGhlaWdodD0iMzU1IiB2aWV3Qm94PSIwIDAgNTQwIDM1NSI+CiAgPGRlZnM+CiAgICA8bWFya2VyIGlkPSJmb3JjZSIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI5IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iMy40IiBtYXJrZXJIZWlnaHQ9IjMuNCIgb3JpZW50PSJhdXRvIj4KICAgICAgPHBhdGggZD0iTTAgMEwxMCA1TDAgMTBaIiBmaWxsPSIjOWYzZDI4Ii8+CiAgICA8L21hcmtlcj4KICAgIDxtYXJrZXIgaWQ9InZlbG9jaXR5IiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjkiIHJlZlk9IjUiIG1hcmtlcldpZHRoPSIzLjQiIG1hcmtlckhlaWdodD0iMy40IiBvcmllbnQ9ImF1dG8iPgogICAgICA8cGF0aCBkPSJNMCAwTDEwIDVMMCAxMFoiIGZpbGw9IiMwNzVjNTgiLz4KICAgIDwvbWFya2VyPgogIDwvZGVmcz4KICA8ZWxsaXBzZSBjeD0iMjIyIiBjeT0iMTg4IiByeD0iMTY4IiByeT0iMTM0LjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQxNmI4YiIgc3Ryb2tlLXdpZHRoPSIzLjUiLz4KICA8cGF0aCBkPSJNNTQgMTg4SDM5MCIgc3Ryb2tlPSIjYTliYWJjIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iNiA1Ii8+CiAgPHBhdGggZD0iTTIxNiAxODhIMjI4IE0yMjIgMTgyVjE5NCIgc3Ryb2tlPSIjNDY1YzY1IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cGF0aCBkPSJNMzkwIDE4OEgzMzgiIHN0cm9rZT0iIzlmM2QyOCIgc3Ryb2tlLXdpZHRoPSI0IiBtYXJrZXItZW5kPSJ1cmwoI2ZvcmNlKSIvPgogIDxwYXRoIGQ9Ik0zOTAgMTg4Vjg0IiBzdHJva2U9IiMwNzVjNTgiIHN0cm9rZS13aWR0aD0iNCIgbWFya2VyLWVuZD0idXJsKCN2ZWxvY2l0eSkiLz4KICA8Y2lyY2xlIGN4PSIzMjIuOCIgY3k9IjE4OCIgcj0iOSIgZmlsbD0iI2U1YWEzMCIgc3Ryb2tlPSIjNjk0ZjI4IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8Y2lyY2xlIGN4PSIzOTAiIGN5PSIxODgiIHI9IjciIGZpbGw9IiM0MTZiOGIiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8cGF0aCBkPSJNMjIyIDE5N1YyMTUgTTI4NSAxNDFMMzE4IDE3NiIgc3Ryb2tlPSIjODQ5OTlhIiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDxnIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjAiPgogICAgPHRleHQgeD0iNzQiIHk9IjUxIiBmaWxsPSIjNDE2YjhiIj5UcmFqZWN0b3J5PC90ZXh0PgogICAgPHRleHQgeD0iMjIyIiB5PSIyMzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM0NjVjNjUiPkVsbGlwc2UgY2VudGVyPC90ZXh0PgogICAgPHRleHQgeD0iMjg1IiB5PSIxMzMiIHRleHQtYW5jaG9yPSJlbmQiIGZpbGw9IiMxNjI4MzciPkNlbnRyYWwgbWFzcyAoZm9jdXMpPC90ZXh0PgogICAgPHRleHQgeD0iNDA2IiB5PSIyMTQiIGZpbGw9IiMxNjI4MzciPk9yYml0aW5nIG1hc3M8L3RleHQ+CiAgPC9nPgogIDxnIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBzZXJpZiIgZm9udC1zdHlsZT0iaXRhbGljIiBmb250LXNpemU9IjI2IiBmb250LXdlaWdodD0iYm9sZCI+CiAgICA8dGV4dCB4PSIzNTUiIHk9IjE3NiIgZmlsbD0iIzlmM2QyOCI+RjwvdGV4dD4KICAgIDx0ZXh0IHg9IjQwNCIgeT0iMTAzIiBmaWxsPSIjMDc1YzU4Ij52PC90ZXh0PgogIDwvZz4KPC9zdmc+Cg==" alt="An elliptical trajectory with the central body at a focus to the right of the ellipse center. At periapsis, the orbiting mass has an inward force toward the focus and an upward tangent velocity.">
+          <figcaption>At the closest point, the force points inward along the radius and the velocity along the tangent.</figcaption>
+        </figure>
       </div>
-      <p class="note">The axes are fixed and +<i>z</i> points out of the plane. We model two point masses; the equation is singular at <i>r</i> = 0.</p>
-    </div><aside class="notes">Here G is the gravitational constant in m³ kg⁻¹ s⁻² and both masses are in kilograms. The relative acceleration is the difference of the two bodies’ accelerations, giving the sum M₁+M₂. The origin is a focus for a bound ellipse. Other bodies are absent, and the model cannot describe a physical collision. The later unit-circle check gives a known solution.</aside></section>
+      <p class="note">The axes are fixed and +<i>z</i> points out of the plane. The point-mass force is singular at <i>r</i> = 0.</p>
+    </div><aside class="notes">The drawing marks both the ellipse center and the attracting body at the focus. The force is always radial; velocity is always tangent. At this closest point the two are perpendicular, which is not generally true along an ellipse. G is the gravitational constant in m³ kg⁻¹ s⁻² and both masses are in kilograms. Subtract the two bodies’ accelerations to obtain Γ = G(M₁+M₂). The speed unit is L₀/T₀. Other bodies are absent from this model, and it cannot describe a physical collision.</aside></section>
 
     <section id="orbit-derivative"><div class="panel">
       <p class="kicker">04 · Trace an orbit · §10.5</p>
       <h2>Return the four derivatives in state order</h2>
       <div class="grid wide-left">
         <div>
-          <pre class="dense" data-source-lines="525–535"><code class="language-julia" data-reveal-after="3,7">function planar_drdt(u, Γ, t)
+          <pre class="dense" data-source-lines="570–580"><code class="language-julia">function planar_drdt(u, Γ, t)
     x, y, vx, vy = u
     r = hypot(x, y)
     r &gt; 0 || throw(DomainError(r, "collision in the two-body model"))
@@ -639,7 +703,7 @@ end
 Γ = 1.0
 orbit_start = [0.4, 0.0, 0.0, 2.0]
 println(round.(planar_drdt(orbit_start, Γ, 0.0); digits=2))</code></pre>
-          <pre class="output fragment" data-fragment-index="2"><code>[0.0, 2.0, -6.25, -0.0]</code></pre>
+          <pre class="output"><code>[0.0, 2.0, -6.25, -0.0]</code></pre>
         </div>
         <div class="card accent">
           <p class="eyebrow">Read the starting state</p>
@@ -659,19 +723,21 @@ println(round.(planar_drdt(orbit_start, Γ, 0.0); digits=2))</code></pre>
           <p>Specific mechanical energy, in J/kg before scaling.</p>
         </div>
         <div class="card">
-          <h3>No torque about the origin</h3>
-          <p class="equation small">ℓ<sub>z</sub> = <i>xv</i><sub>y</sub> − <i>yv</i><sub>x</sub></p>
-          <p>Signed specific angular momentum, in m²/s before scaling.</p>
+          <h3>No torque about the focus</h3>
+          <p class="equation small">d<b>L</b>/d<i>t</i> = <b>τ</b> = <b>r</b> × <b>F</b> = 0</p>
+          <p>Gravity points along −<b>r</b>, so the torque vanishes and <b>L</b> stays constant. Both <b>r</b> and <b>v</b> lie in the orbital plane; choose the <i>z</i>-axis perpendicular to it.</p>
+          <p class="equation small"><b>ℓ</b> = <b>L</b>/<i>μ</i> = <b>r</b> × <b>v</b> = (<i>xv</i><sub>y</sub> − <i>yv</i><sub>x</sub>)<b>ẑ</b></p>
+          <p>Signed component ℓ<sub>z</sub>, in m²/s before scaling.</p>
         </div>
       </div>
       <div class="figure-note fragment fade-up">Both are per unit reduced mass, <i>μ</i> = <i>M</i><sub>1</sub><i>M</i><sub>2</sub>/(<i>M</i><sub>1</sub> + <i>M</i><sub>2</sub>). Our scaled start gives <i>ε</i> = −0.5 and ℓ<sub>z</sub> = 0.8.</div>
       <p class="note fragment">Small drift supports the integration. A planet at the wrong point on the same ellipse can still have the right energy and angular momentum.</p>
-    </div><aside class="notes">The inverse-square force comes from the −Γ/r potential per unit reduced mass. It is parallel to r so the torque vanishes. In scaled units, energy and ℓz are measured in L₀²/T₀² and L₀²/T₀. Check the phase separately using a known position at a specified time.</aside></section>
+    </div><aside class="notes">The inverse-square force comes from the −Γ/r potential per unit reduced mass. In the relative two-body problem L = μ(r × v); its time derivative is the torque r × F. The velocity crossed with itself vanishes, and gravity is antiparallel to r, so there is no torque. Both r and v lie in the orbital plane. Choose +z by the right-hand rule for the x–y axes; then (x vy − y vx) is the signed component of the angular momentum per unit reduced mass, and our counterclockwise start makes it positive. In scaled units, energy and ℓz are measured in L₀²/T₀² and L₀²/T₀. Check the phase separately using a known position at a specified time.</aside></section>
 
     <section id="two-tolerances"><div class="panel">
       <p class="kicker">04 · Trace an orbit · §10.5</p>
       <h2>Run one solve for each tolerance</h2>
-      <pre class="dense" data-source-lines="570–587"><code class="language-julia" data-reveal-after="6,11">function orbit_invariants(u, Γ)
+      <pre class="dense" data-source-lines="615–632"><code class="language-julia">function orbit_invariants(u, Γ)
     x, y, vx, vy = u
     energy = (vx^2 + vy^2) / 2 - Γ / hypot(x, y)
     angular_momentum = x * vy - y * vx
@@ -695,7 +761,7 @@ end</code></pre>
     <section id="orbit-drift"><div class="panel">
       <p class="kicker">04 · Trace an orbit · §10.5</p>
       <h2>Measure drift from the initial values</h2>
-      <pre class="dense" data-source-lines="589–598"><code class="language-julia" data-reveal-after="5,7">for trajectory in trajectories
+      <pre class="dense" data-source-lines="634–643"><code class="language-julia">for trajectory in trajectories
     far_position = trajectory.u[51][1:2]
     invariants = orbit_invariants.(trajectory.u, Γ)
     energies = [value.energy for value in invariants]
@@ -705,18 +771,18 @@ end</code></pre>
     println(round.(far_position; digits=6))
     println(round.([energy_drift, momentum_drift]; sigdigits=4))
 end</code></pre>
-      <pre class="output dense fragment" data-fragment-index="2"><code>[-1.600006, 3.0e-6]
+      <pre class="output dense"><code>[-1.600006, 3.0e-6]
 [6.271e-5, 2.065e-5]
 [-1.6, 0.0]
 [1.664e-10, 1.542e-10]</code></pre>
-      <p class="note fragment">In each pair of lines: position at <i>t</i>/<i>T</i><sub>0</sub> = π, then the two largest absolute drifts over saved times. Both drifts fell with tighter tolerances in this run.</p>
+      <p class="note">In each pair of lines: position at <i>t</i>/<i>T</i><sub>0</sub> = π, then the two largest absolute drifts over saved times. Both drifts fell with tighter tolerances in this run.</p>
     </div></section>
 
     <section id="orbit-plot-code"><div class="panel">
       <p class="kicker">04 · Trace an orbit · §10.5.1</p>
       <h2>Plot positions from the same saved states</h2>
       <p>Use <code>Plots</code> to draw a path. Equal axes preserve the shape in the orbital plane.</p>
-      <pre class="dense" data-source-lines="630–643"><code class="language-julia" data-reveal-after="5,8">using Plots
+      <pre class="dense" data-source-lines="675–688"><code class="language-julia">using Plots
 
 trajectory = last(trajectories)
 xs = [u[1] for u in trajectory.u]
@@ -773,7 +839,7 @@ savefig("week10-orbit.png")</code></pre>
     <section id="circle-solvers"><div class="panel">
       <p class="kicker">04 · Trace an orbit · §10.5.2</p>
       <h2>Use the same grid for both solvers</h2>
-      <pre data-source-lines="669–679"><code class="language-julia" data-reveal-after="2,6">circle_start = [1.0, 0.0, 0.0, 1.0]
+      <pre data-source-lines="714–724"><code class="language-julia">circle_start = [1.0, 0.0, 0.0, 1.0]
 circle_euler = forward_euler(planar_drdt, circle_start, orbit_times, Γ)
 circle_problem = ODEProblem(planar_drdt, circle_start, (0.0, 2pi), Γ)
 circle_tsit = solve(circle_problem, Tsit5();
@@ -790,7 +856,7 @@ end</code></pre>
     <section id="circle-errors-code"><div class="panel">
       <p class="kicker">04 · Trace an orbit · §10.5.2</p>
       <h2>Subtract the exact coordinate at each time</h2>
-      <pre class="dense" data-source-lines="681–687"><code class="language-julia" data-reveal-after="2,4">euler_xerr = component_errors(circle_euler, cos.(orbit_times), 1)
+      <pre class="dense" data-source-lines="726–732"><code class="language-julia">euler_xerr = component_errors(circle_euler, cos.(orbit_times), 1)
 euler_yerr = component_errors(circle_euler, sin.(orbit_times), 2)
 tsit_xerr = component_errors(circle_tsit.u, cos.(circle_tsit.t), 1)
 tsit_yerr = component_errors(circle_tsit.u, sin.(circle_tsit.t), 2)
@@ -798,20 +864,20 @@ println("Saved times: ", length(circle_tsit.t))
 println("Euler steps: ", length(circle_euler) - 1)
 println("Tsit5 accepted steps: ", circle_tsit.stats.naccept)</code></pre>
       <div class="grid">
-        <pre class="output fragment" data-fragment-index="2"><code>Saved times: 101
+        <pre class="output"><code>Saved times: 101
 Euler steps: 100
 Tsit5 accepted steps: 87</code></pre>
-        <div class="card accent fragment" data-fragment-index="2">
+        <div class="card accent">
           <p><strong>Exact values for this unit circle.</strong> With our launch conditions, <code>cos.(orbit_times)</code> and <code>sin.(orbit_times)</code> give the exact coordinates at the saved times.</p>
         </div>
       </div>
-      <p class="note fragment">A Tsit5 step evaluates the derivative several times. Step counts alone tell us neither the number of derivative evaluations nor the elapsed time.</p>
+      <p class="note">A Tsit5 step evaluates the derivative several times. Step counts alone tell us neither the number of derivative evaluations nor the elapsed time.</p>
     </div><aside class="notes">The cosine and sine are exact here because the scaled orbit has radius and angular speed one, starts at (1, 0), and travels counterclockwise. For a different orbit we need its own reference solution. Broadcasting evaluates the reference at each saved time.</aside></section>
 
     <section id="circle-plot-code"><div class="panel">
       <p class="kicker">04 · Trace an orbit · §10.5.2</p>
       <h2>Put both coordinate errors on log scales</h2>
-      <pre class="dense" data-source-lines="702–717"><code class="language-julia" data-reveal-after="4,12">x_view = plot(; xlabel="t / T0", ylabel="Absolute x error / L0",
+      <pre class="dense" data-source-lines="747–762"><code class="language-julia">x_view = plot(; xlabel="t / T0", ylabel="Absolute x error / L0",
     yscale=:log10, legend=:right)
 y_view = plot(; xlabel="t / T0", ylabel="Absolute y error / L0",
     yscale=:log10, legend=false)
@@ -957,7 +1023,7 @@ savefig("week10-orbit-errors.png")</code></pre>
       <p class="kicker">Optional · Plotting in Julia · §10.7</p>
       <h2>Arrange a sampled function as a matrix</h2>
       <p>Sample the dimensionless function <i>f</i>(<i>x</i>, <i>y</i>) = sin(3<i>x</i>) exp[−(<i>x</i><sup>2</sup> + 2<i>y</i><sup>2</sup>)].</p>
-      <pre class="dense" data-source-lines="790–805"><code class="language-julia" data-reveal-after="6,10,14">wave(x, y) = sin(3x) * exp(-(x^2 + 2y^2))
+      <pre class="dense" data-source-lines="835–850"><code class="language-julia">wave(x, y) = sin(3x) * exp(-(x^2 + 2y^2))
 xgrid = range(-2.0, 2.0; length=81)
 ygrid = range(-1.5, 1.5; length=61)
 Z = [wave(x, y) for y in ygrid, x in xgrid]
@@ -981,7 +1047,7 @@ colors = heatmap(xgrid, ygrid, Z; xlabel="x", ylabel="y",
       <h2>Build a curve one point at a time</h2>
       <div class="grid wide-left">
         <div>
-          <pre class="dense" data-source-lines="807–813"><code class="language-julia" data-reveal-after="4">s = range(0.0, 4pi; length=241)
+          <pre class="dense" data-source-lines="852–858"><code class="language-julia">s = range(0.0, 4pi; length=241)
 helix = plot(cos.(s), sin.(s), s ./ (2pi); xlabel="x",
     ylabel="y", zlabel="z", linewidth=2, color=:steelblue,
     label=false, title="(d)")
