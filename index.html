@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="site.css">
 </head>
 <body>
-  <a class="skip" href="#week-10">Skip to the current week</a>
+  <a class="skip" href="#week-11">Skip to the current week</a>
   <header class="masthead">
     <nav class="shell navigation" aria-label="Main navigation">
       <a class="wordmark" href="./">Physics Programming <span>77641</span></a>
@@ -24,17 +24,44 @@
       <h1>Physics Programming</h1>
       <p>Work through physics problems in Julia and Python, from fitting a line to following an orbit. Read the notes, open the slides, or run the examples yourself.</p>
       <div class="actions">
-        <a class="button primary" href="#week-10">Start with Week 10 <span aria-hidden="true">↓</span></a>
+        <a class="button primary" href="#week-11">Start with Week 11 <span aria-hidden="true">↓</span></a>
         <a class="button secondary" href="#books">Browse the books</a>
       </div>
     </div>
   </header>
 
   <main class="shell">
-    <section id="week-10" class="spotlight" aria-labelledby="current-week-title">
+    <section id="week-11" class="spotlight" aria-labelledby="current-week-title">
       <div class="spotlight-heading">
-        <p class="eyebrow">Current release · Week 10</p>
-        <h2 id="current-week-title">Finding roots and following motion</h2>
+        <p class="eyebrow">Current release · Week 11</p>
+        <h2 id="current-week-title">Predicting where Mars appears</h2>
+        <p>Where will Mars appear on a given night? Use Kepler’s equation to place Earth and Mars on their orbits, then follow the line of sight from Earth.</p>
+        <div class="actions">
+          <a class="button teal" href="weeks/week-11/presentation/lecture.html">Open the Reveal.js lecture <span aria-hidden="true">↗</span></a>
+          <a href="weeks/week-11/presentation/lecture-he.html" lang="he" dir="rtl">מצגת ההרצאה בעברית</a>
+          <a href="weeks/week-11/presentation/lecture-ar.html" lang="ar" dir="rtl">عرض المحاضرة بالعربية</a>
+        </div>
+      </div>
+      <figure>
+        <img src="assets/figures/week11-mars-track.png" alt="Mars’s predicted track in right ascension and declination. Colored points mark its position every 15 days.">
+        <figcaption>As Earth overtakes Mars, the line of sight briefly turns westward against the stars.</figcaption>
+      </figure>
+      <dl class="resources current-resources">
+        <div><dt>Three orbital angles · interactive calculator</dt><dd><a href="weeks/week-11/presentation/lecture.html#/orbital-angles">English</a> <a href="weeks/week-11/presentation/lecture-he.html#/orbital-angles" lang="he">עברית</a> <a href="weeks/week-11/presentation/lecture-ar.html#/orbital-angles" lang="ar">العربية</a></dd></div>
+        <div><dt>Chapter notes</dt><dd><a href="weeks/week-11/lecture/Chapter11-en.pdf">English</a> <a href="weeks/week-11/lecture/Chapter11-he.pdf" lang="he">עברית</a> <a href="weeks/week-11/lecture/Chapter11-ar.pdf" lang="ar">العربية</a></dd></div>
+        <div><dt>Lecture notebooks</dt><dd><a href="https://github.com/nshaviv/physprog/blob/main/weeks/week-11/notebooks/lecture_11-en.ipynb">English</a> <a href="https://github.com/nshaviv/physprog/blob/main/weeks/week-11/notebooks/lecture_11-he.ipynb" lang="he">עברית</a> <a href="https://github.com/nshaviv/physprog/blob/main/weeks/week-11/notebooks/lecture_11-ar.ipynb" lang="ar">العربية</a></dd></div>
+        <div><dt>Julia examples</dt><dd><a href="weeks/week-11/code/week11-examples.jl" download>Lecture examples</a> <a href="weeks/week-11/code/mars-forward.jl" download>Shared Mars model</a></dd></div>
+        <div><dt>Homework · Mars’s closest approach</dt><dd><a href="weeks/week-11/homework/HW11-en.pdf">English</a> <a href="weeks/week-11/homework/HW11-he.pdf" lang="he">עברית</a> <a href="weeks/week-11/homework/HW11-ar.pdf" lang="ar">العربية</a> <a href="weeks/week-11/code/hw11-starter.jl" download>Julia starter</a></dd></div>
+        <div><dt>Quiz · Comparing sky readings</dt><dd><a href="weeks/week-11/quiz/quiz-week11-en.pdf">English</a> <a href="weeks/week-11/quiz/quiz-week11-he.pdf" lang="he">עברית</a> <a href="weeks/week-11/quiz/quiz-week11-ar.pdf" lang="ar">العربية</a></dd></div>
+        <div><dt>Optional bonus · Where does Mars set?</dt><dd><a href="weeks/week-11/bonus/Bonus11-en.pdf">English</a> <a href="weeks/week-11/bonus/Bonus11-he.pdf" lang="he">עברית</a> <a href="weeks/week-11/bonus/Bonus11-ar.pdf" lang="ar">العربية</a> <a href="weeks/week-11/code/bonus11-starter.jl" download>Julia starter</a></dd></div>
+        <div><dt>Optional whole-sky map</dt><dd><a href="assets/figures/celestial_map.png">View the map</a> <a href="weeks/week-11/code/celestial_map.jl" download>Julia script</a> <a href="weeks/week-11/code/mars-sky-track.csv" download>Track CSV</a></dd></div>
+      </dl>
+    </section>
+
+    <section id="week-10" class="spotlight" aria-labelledby="week-10-title">
+      <div class="spotlight-heading">
+        <p class="eyebrow">Week 10</p>
+        <h2 id="week-10-title">Finding roots and following motion</h2>
         <p>Follow a spring and a planet from their equations of motion, and use a known orbit to check the numerical solution.</p>
         <div class="actions">
           <a class="button teal" href="weeks/week-10/presentation/lecture.html">Open the Reveal.js lecture <span aria-hidden="true">↗</span></a>
@@ -54,15 +81,6 @@
         <div><dt>Quiz · Two-dimensional bisection</dt><dd><a href="weeks/week-10/quiz/quiz-week10-en.pdf">English</a> <a href="weeks/week-10/quiz/quiz-week10-he.pdf" lang="he">עברית</a> <a href="weeks/week-10/quiz/quiz-week10-ar.pdf" lang="ar">العربية</a></dd></div>
         <div><dt>Optional bonus · Earth and the Moon</dt><dd><a href="weeks/week-10/bonus/Bonus10-en.pdf">English</a> <a href="weeks/week-10/bonus/Bonus10-he.pdf" lang="he">עברית</a> <a href="weeks/week-10/bonus/Bonus10-ar.pdf" lang="ar">العربية</a></dd></div>
       </dl>
-    </section>
-
-    <section id="week-11" class="preview" aria-labelledby="preview-title">
-      <div>
-        <p class="eyebrow">Lecture preview · Week 11</p>
-        <h2 id="preview-title">Predicting where Mars appears</h2>
-        <p>Use the interactive orbital clock to see how time translates into position along an ellipse.</p>
-      </div>
-      <a class="button outlined" href="weeks/week-11/presentation/lecture.html">Open the preview <span aria-hidden="true">↗</span></a>
     </section>
 
     <section id="weeks" class="section" aria-labelledby="weeks-title">
@@ -167,8 +185,8 @@
       <div class="card-grid">
         <article class="card">
           <h3>Lecture notes</h3>
-          <p>English, Hebrew, and Arabic through Chapter 10.</p>
-          <a href="books/classnotes/notes-en/main-through-ch10.pdf">English</a> · <a href="books/classnotes/notes-he/main-through-ch10.pdf" lang="he">עברית</a> · <a href="books/classnotes/notes-ar/main-through-ch10.pdf" lang="ar">العربية</a>
+          <p>English, Hebrew, and Arabic through Chapter 11.</p>
+          <a href="books/classnotes/notes-en/main-through-ch11.pdf">English</a> · <a href="books/classnotes/notes-he/main-through-ch11.pdf" lang="he">עברית</a> · <a href="books/classnotes/notes-ar/main-through-ch11.pdf" lang="ar">العربية</a>
         </article>
         <article class="card">
           <h3>Recitation notes</h3>

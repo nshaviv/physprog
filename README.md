@@ -18,12 +18,12 @@ Open the Week 10 Reveal.js lecture on the [course website](https://nshaviv.githu
 or download the standalone HTML in [English](weeks/week-10/presentation/lecture.html),
 [Hebrew](weeks/week-10/presentation/lecture-he.html), or [Arabic](weeks/week-10/presentation/lecture-ar.html). Use the
 [homework starter](weeks/week-10/homework/hw10-starter.jl) for the assignment.
-The [Chapter 11 talk](weeks/week-11/presentation/lecture.html) is a lecture preview.
+The [Week 11 materials](https://nshaviv.github.io/physprog/#week-11) follow Mars across the sky and include an interactive orbital-angle calculator.
 
 ## Books and setup
 
-- **Lecture books through Chapter 10:** [English](books/classnotes/notes-en/main-through-ch10.pdf) ·
-  [עברית](books/classnotes/notes-he/main-through-ch10.pdf) · [العربية](books/classnotes/notes-ar/main-through-ch10.pdf).
+- **Lecture books through Chapter 11:** [English](books/classnotes/notes-en/main-through-ch11.pdf) ·
+  [עברית](books/classnotes/notes-he/main-through-ch11.pdf) · [العربية](books/classnotes/notes-ar/main-through-ch11.pdf).
 - **Recitation notes through Week 5:** [English](books/recitations/recitation-en/main.pdf) ·
   [עברית](books/recitations/recitation-he/main.pdf) · [العربية](books/recitations/recitation-ar/main.pdf).
 - **Reference:** [six-page Julia cheatsheet](books/reference/julia-cheatsheet.pdf).
