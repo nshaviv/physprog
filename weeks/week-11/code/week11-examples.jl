@@ -1,6 +1,7 @@
 # Week 11 — Predicting where Mars appears
-# From the repository root:
-#   julia --project=. examples/week11-examples.jl
+# Run this file with the course Julia environment active.
+# From the folder containing the course Project.toml, use the script's path:
+#   julia --project=. /path/to/week11-examples.jl
 # Add --plot to write week11-mars-track.png and mars-sky-track.csv.
 
 # In the student downloads the two scripts sit next to each other.
