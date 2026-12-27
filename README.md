@@ -4,6 +4,18 @@ The [course website](https://nshaviv.github.io/physprog/) collects the
 notes, notebooks, slides, and assignments for the first-year Julia and
 Python course.
 
+## Week 11: Following Mars
+
+The [Week 11 materials](https://nshaviv.github.io/physprog/#week-11)
+follow Mars across the sky and include an interactive orbital-angle
+calculator. For HW11, choose the handout in
+[English](weeks/week-11/homework/HW11-en.pdf),
+[Hebrew](weeks/week-11/homework/HW11-he.pdf), or
+[Arabic](weeks/week-11/homework/HW11-ar.pdf). Keep
+[`hw11-starter.jl`](weeks/week-11/code/hw11-starter.jl) and
+[`mars-forward.jl`](weeks/week-11/code/mars-forward.jl) in the same folder.
+The handout explains how to run the assignment with just those two Julia files.
+
 ## Week 10: Finding roots and following motion
 
 | Material | English | Hebrew | Arabic |
@@ -18,7 +30,6 @@ Open the Week 10 Reveal.js lecture on the [course website](https://nshaviv.githu
 or download the standalone HTML in [English](weeks/week-10/presentation/lecture.html),
 [Hebrew](weeks/week-10/presentation/lecture-he.html), or [Arabic](weeks/week-10/presentation/lecture-ar.html). Use the
 [homework starter](weeks/week-10/homework/hw10-starter.jl) for the assignment.
-The [Week 11 materials](https://nshaviv.github.io/physprog/#week-11) follow Mars across the sky and include an interactive orbital-angle calculator.
 
 ## Books and setup
 
